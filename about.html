@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Cercrete — Global Solutions in Low-Emission Cement Technology</title>
+<meta name="description" content="About Cercrete Global Solutions — our mission, history, leadership team, and global partnerships advancing low-emission ceramic cement technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Mission pillars */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 2px;
+  background: var(--grey-150);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-top: var(--space-xl);
+}
+
+@media (max-width: 768px) {
+  .pillar-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.pillar {
+  background: white;
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.pillar-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto var(--space-md);
+}
+
+.pillar-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--blue-800);
+  margin-bottom: var(--space-sm);
+}
+
+.pillar-text {
+  font-size: 0.85rem;
+  color: var(--grey-500);
+  line-height: 1.65;
+}
+
+/* Journey chapters */
+.journey-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+@media (max-width: 900px) {
+  .journey-grid { grid-template-columns: 1fr; }
+}
+
+.journey-chapter {
+  position: relative;
+  background: white;
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.journey-chapter:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.journey-chapter-accent {
+  height: 4px;
+  width: 100%;
+}
+
+.journey-chapter-inner {
+  padding: 32px 36px 36px;
+}
+
+.journey-chapter-icon {
+  width: 52px; height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: var(--space-md);
+}
+
+.journey-chapter-label {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}
+
+.journey-chapter-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--blue-800);
+  line-height: 1.25;
+  margin-bottom: var(--space-md);
+}
+
+.journey-chapter-body {
+  font-size: 0.9rem;
+  color: var(--grey-600);
+  line-height: 1.75;
+}
+
+.journey-chapter-body p + p {
+  margin-top: var(--space-sm);
+}
+
+/* Journey full-width narrative chapter */
+.journey-chapter.full {
+  grid-column: 1 / -1;
+}
+
+/* Journey connecting arrow between chapters */
+.journey-connector {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  color: var(--blue-300);
+  font-size: 1.2rem;
+}
+
+/* Leadership */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (max-width: 1024px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .team-grid { grid-template-columns: 1fr; } }
+
+/* Founders tier — 3 cols top row, 2 centered bottom row */
+.founders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+/* Last two founders centered when grid wraps to 2nd row */
+.founders-grid .founder:nth-child(4),
+.founders-grid .founder:nth-child(5) {
+  /* natural flow — centered via justify-content on parent when needed */
+}
+
+@media (min-width: 1025px) {
+  /* 5-card layout: row 1 = 3 cards, row 2 = 2 cards centered */
+  .founders-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .founders-grid .founder:nth-child(1) { grid-column: span 2; }
+  .founders-grid .founder:nth-child(2) { grid-column: span 2; }
+  .founders-grid .founder:nth-child(3) { grid-column: span 2; }
+  .founders-grid .founder:nth-child(4) { grid-column: 2 / span 2; }
+  .founders-grid .founder:nth-child(5) { grid-column: 4 / span 2; }
+}
+
+@media (max-width: 1024px) { .founders-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .founders-grid { grid-template-columns: 1fr; } }
+
+/* Founder card accent bar */
+.team-card.founder {
+  border-top: 3px solid var(--blue-600);
+}
+
+/* Team tier — 3 cols */
+.team-members-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 1024px) { .team-members-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .team-members-grid { grid-template-columns: 1fr; } }
+
+/* Advisory board banner */
+.advisory-banner {
+  margin-top: var(--space-2xl);
+  background: linear-gradient(135deg, var(--blue-800) 0%, var(--blue-700) 100%);
+  border-radius: var(--radius-lg);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) { .advisory-banner { padding: 28px 24px; flex-direction: column; text-align: center; } }
+
+.team-card {
+  background: white;
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.team-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.team-avatar {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: rgba(255,255,255,0.9);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  position: relative;
+}
+
+.team-body {
+  padding: 20px 24px 24px;
+}
+
+.team-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--blue-800);
+  margin-bottom: 2px;
+}
+
+.team-title {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-400);
+  margin-bottom: var(--space-sm);
+}
+
+
+.team-more { margin-top: 8px; }
+.team-more-btn {
+  display: block; width: 100%; margin-top: 12px; padding: 9px 14px; cursor: pointer;
+  font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--blue-700); background: var(--blue-50, #eef4fb); border: 1px solid var(--blue-200, #c9d9ec); border-radius: 6px;
+  transition: background .2s, color .2s;
+}
+.team-more-btn:hover { background: var(--blue-700); color: #fff; }
+.team-more-btn i { margin-left: 6px; font-size: .65rem; transition: transform .2s; }
+.team-more-btn[aria-expanded="true"] i { transform: rotate(180deg); }
+.team-bio {
+  font-size: 0.825rem;
+  color: var(--grey-500);
+  line-height: 1.65;
+}
+
+/* Office cards */
+.office-card {
+  background: white;
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.office-flag {
+  font-size: 2rem;
+  margin-bottom: var(--space-md);
+}
+
+.office-city {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--blue-800);
+  margin-bottom: 2px;
+}
+
+.office-type {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  margin-bottom: var(--space-md);
+}
+
+.office-details {
+  font-size: 0.85rem;
+  color: var(--grey-500);
+  line-height: 1.7;
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Cercrete Global Solutions">
+    </a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link active">About</a>
+      <a href="comparison.html" class="nav-link">Why Cercrete</a>
+      <a href="calculator.html" class="nav-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
+      <a href="technical.html" class="nav-link">Technical</a>
+      <a href="case-studies.html" class="nav-link">Industries</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="technical.html#downloads" class="btn-outline-sm">Data Sheets</a>
+      <a href="contact.html" class="btn-primary-sm">Request Sample</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <a href="about.html" class="nav-mobile-link active">About</a>
+  <a href="comparison.html" class="nav-mobile-link">Why Cercrete</a>
+  <a href="calculator.html" class="nav-mobile-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
+  <a href="technical.html" class="nav-mobile-link">Technical Center</a>
+  <a href="case-studies.html" class="nav-mobile-link">Industries</a>
+  <a href="contact.html" class="nav-mobile-link">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>›</span>
+      <span class="current">About</span>
+    </div>
+    <div class="page-hero-eyebrow">Our Story</div>
+    <h1 class="page-hero-title">Reinforcing the Cement<br>Industry</h1>
+    <p class="page-hero-subtitle">Cercrete was founded on a single conviction: that the construction industry doesn't have to choose between structural performance and environmental responsibility.</p>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="section bg-white" id="mission">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:center;">
+      <div class="reveal-left">
+        <div class="section-eyebrow" style="justify-content:flex-start;">Our Mission</div>
+        <h2 class="section-title" style="text-align:left;">Engineering a Decarbonized Built Environment</h2>
+        <p style="color:var(--grey-500);line-height:1.75;margin-bottom:var(--space-md);">
+          The global cement industry produces approximately 4.1 billion tonnes of CO₂ annually — roughly 8% of all human-caused greenhouse gas emissions. Cercrete's patented ceramic chemistry minimizes CO₂ drastically, without sacrificing an ounce of performance.
+        </p>
+        <p style="color:var(--grey-500);line-height:1.75;margin-bottom:var(--space-xl);">
+          We believe that by 2035, low-emission structural cement will be the standard for all applications — not a premium exception. Cercrete exists to accelerate that transition.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);">
+          <div class="card-grey" style="padding:20px;text-align:center;">
+            <div style="font-family:var(--font-number);font-size:2.2rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">100</div>
+            <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-400);">MPa Compressive Strength</div>
+          </div>
+          <div class="card-grey" style="padding:20px;text-align:center;">
+            <div style="font-family:var(--font-number);font-size:2.2rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">3×</div>
+            <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-400);">Stronger Than Regular Cement</div>
+          </div>
+          <div class="card-grey" style="padding:20px;text-align:center;">
+            <div style="font-family:var(--font-number);font-size:2.2rem;font-weight:700;color:var(--accent-green);letter-spacing:0.02em;">Low</div>
+            <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-400);">kg CO₂ / Tonne</div>
+          </div>
+          <div class="card-grey" style="padding:20px;text-align:center;">
+            <div style="font-family:var(--font-number);font-size:2.2rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">100+</div>
+            <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-400);">Year Service Life</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <!-- Hero photo -->
+        <div style="border-radius:var(--radius-xl);overflow:hidden;height:220px;position:relative;box-shadow:var(--shadow-lg);margin-bottom:var(--space-lg);">
+          <div style="display:flex;flex-wrap:nowrap;gap:4px;height:100%;">
+            <img src="images/slab-surface.jpg" alt="Cercrete ceramic cement slab" style="width:50%;height:100%;object-fit:cover;display:block;">
+            <img src="images/slab-water.jpg" alt="Cercrete slab resisting water" style="width:50%;height:100%;object-fit:cover;display:block;">
+          </div>
+        </div>
+        <div class="pillar-grid">
+          <div class="pillar">
+            <div class="pillar-icon icon-circle icon-circle-blue"><i class="fas fa-flask"></i></div>
+            <div class="pillar-title">Innovation</div>
+            <p class="pillar-text">Continuous R&D investment to push ceramic cement performance boundaries beyond current standards.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon icon-circle icon-circle-green"><i class="fas fa-leaf"></i></div>
+            <div class="pillar-title">Sustainability</div>
+            <p class="pillar-text">Low-emission production as a guiding principle — engineered to minimize carbon impact at every stage of production.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon icon-circle icon-circle-teal"><i class="fas fa-drafting-compass"></i></div>
+            <div class="pillar-title">Precision</div>
+            <p class="pillar-text">Every formulation is engineered to exact specifications — no generic products for demanding applications.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon icon-circle icon-circle-gold"><i class="fas fa-handshake"></i></div>
+            <div class="pillar-title">Partnership</div>
+            <p class="pillar-text">Long-term technical partnerships with engineers, constructors, and owners — not transactional supply.</p>
+          </div>
+          <div class="pillar" style="grid-column:1/-1;display:flex;align-items:center;gap:var(--space-lg);padding:28px 36px;">
+            <div class="pillar-icon icon-circle" style="background:linear-gradient(135deg, rgba(58,138,110,0.15) 0%, rgba(43,171,184,0.15) 100%);flex-shrink:0;"><i class="fas fa-bolt" style="color:var(--accent-green);"></i></div>
+            <div style="text-align:left;">
+              <div class="pillar-title" style="margin-bottom:4px;">Efficiency</div>
+              <p class="pillar-text" style="margin:0;">From minutes to a couple of hours, self-curing eliminates 7 days or more of wet curing — reducing project timelines, labor costs, and weather-related delays. Simply pour, finish, and walk away.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR JOURNEY -->
+<section class="section bg-light" id="journey">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Company History</div>
+      <h2 class="section-title">Our Journey</h2>
+      <p class="section-subtitle" style="max-width:680px;margin:0 auto;">A technology born from one of the most demanding engineering challenges ever posed — and then set free to transform the entire construction world.</p>
+    </div>
+
+    <div class="journey-grid reveal">
+
+      <!-- Chapter 1: DOE / Argonne origin -->
+      <div class="journey-chapter full">
+        <div class="journey-chapter-accent" style="background:linear-gradient(90deg,var(--blue-800),var(--blue-600));"></div>
+        <div class="journey-chapter-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:start;">
+          <div>
+            <div class="journey-chapter-icon" style="background:var(--blue-50);color:var(--blue-700);"><i class="fas fa-atom"></i></div>
+            <div class="journey-chapter-label" style="color:var(--blue-500);font-weight:700;">The Origin</div>
+            <h3 class="journey-chapter-title">A Government Challenge,<br>A Breakthrough Material</h3>
+            <div class="journey-chapter-body">
+              <p>The technology behind Cercrete is forged in response to one of the most serious engineering challenges in modern energy history. The U.S. Department of Energy (DOE), concerned about the long-term integrity of nuclear containment structures and the potential for radiation leakage, reached out to Argonne National Laboratory with a clear mandate: develop a material capable of attenuating radiation with a reliability that regular cement simply could not provide.</p>
+              <p>Jeff took a special interest in this technology and quickly understood the immense challenges the DOE faced. Jeff understood those challenges deeply and set out to revolutionize, then democratize this technology — to make it useful not only to the DOE, but to wherever structural performance and human safety are needed most: saving money, saving time, and, most importantly, saving lives.</p>
+              <p>After years of dedicated research, drawing on his scientific background and a relentless drive to close the gap between laboratory promise and field reality, Jeff conducted years of real-life successful projects all over the world. Together with his co-founders, he developed Cercrete Global Solutions — a company manufacturing a low-emission, inorganic binder system that could withstand extreme heat, chemical attack, and ionizing radiation at levels far beyond what regular cement was ever engineered to endure.</p>
+            </div>
+          </div>
+          <div style="padding-top:var(--space-xl);">
+            <div style="background:linear-gradient(135deg,var(--blue-800),var(--blue-700));border-radius:var(--radius-lg);padding:32px;color:white;">
+              <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--blue-200);margin-bottom:var(--space-md);">The Mandate</div>
+              <blockquote style="font-family:var(--font-heading);font-size:1.2rem;line-height:1.6;color:white;margin:0 0 var(--space-lg);border:none;padding:0;">&ldquo;Develop a cementitious material that can reliably attenuate radiation and maintain structural integrity in the most demanding nuclear environments — indefinitely.&rdquo;</blockquote>
+              <div style="display:flex;align-items:center;gap:var(--space-sm);">
+                <div style="width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:700;color:white;font-size:0.9rem;">DOE</div>
+                <div>
+                  <div style="font-size:0.8rem;font-weight:600;color:white;">U.S. Department of Energy</div>
+                  <div style="font-size:0.72rem;color:var(--blue-200);">Issued to Argonne National Laboratory</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:var(--space-lg);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);">
+              <div style="background:white;border:1px solid var(--grey-150);border-radius:var(--radius-md);padding:20px;text-align:center;">
+                <div style="font-family:var(--font-number);font-size:2rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">20+</div>
+                <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-400);margin-top:4px;">Years in Ceramic<br>Cement R&amp;D</div>
+              </div>
+              <div style="background:white;border:1px solid var(--grey-150);border-radius:var(--radius-md);padding:20px;text-align:center;">
+                <div style="font-family:var(--font-number);font-size:2rem;font-weight:700;color:var(--accent-teal);letter-spacing:0.02em;">DOE</div>
+                <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey-400);margin-top:4px;">Dept. of Energy<br>Commissioned Research</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-connector">
+        <div style="height:1px;flex:1;background:var(--grey-150);"></div>
+        <i class="fas fa-arrow-down" style="color:var(--blue-300);font-size:0.9rem;"></i>
+        <div style="height:1px;flex:1;background:var(--grey-150);"></div>
+      </div>
+
+      <!-- Chapter 2: Democratization -->
+      <div class="journey-chapter">
+        <div class="journey-chapter-accent" style="background:linear-gradient(90deg,var(--accent-teal),var(--blue-400));"></div>
+        <div class="journey-chapter-inner">
+          <div class="journey-chapter-icon" style="background:rgba(43,171,184,0.1);color:var(--accent-teal);"><i class="fas fa-door-open"></i></div>
+          <div class="journey-chapter-label" style="color:var(--accent-teal);font-weight:700;">The Vision</div>
+          <h3 class="journey-chapter-title">From Government Lab<br>to the Open Market</h3>
+          <div class="journey-chapter-body">
+            <p>Having seen firsthand how demanding — and how limited in reach — the DOE-commissioned research was, Jeff asked a different kind of question: <em>what if this technology wasn't reserved only for nuclear facilities?</em></p>
+            <p>Regular cement — the world's most produced industrial material — accounts for roughly 8% of global CO₂ emissions and has not fundamentally changed since the 19th century. Its limitations in heat resistance, chemical durability, and structural longevity are well-documented, yet the entire built environment depends on it daily.</p>
+            <p>Jeff's decision to commercialize the Argonne-developed ceramic chemistry was driven by a single conviction: a material proven in the world's most demanding environments deserved to be accessible at scale, at competitive cost, and across every sector where regular cement falls short.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 3: Validation -->
+      <div class="journey-chapter">
+        <div class="journey-chapter-accent" style="background:linear-gradient(90deg,var(--accent-green),#5AB897);"></div>
+        <div class="journey-chapter-inner">
+          <div class="journey-chapter-icon" style="background:rgba(58,138,110,0.1);color:var(--accent-green);"><i class="fas fa-flask"></i></div>
+          <div class="journey-chapter-label" style="color:var(--accent-green);font-weight:700;">Validation &amp; Science</div>
+          <h3 class="journey-chapter-title">University Studies,<br>ASTM Testing &amp; Peer Review</h3>
+          <div class="journey-chapter-body">
+            <p>Bringing the technology to market required reformulation for commercial viability and exhaustive independent verification. Cercrete engaged multiple leading engineering universities and independent materials science institutions to validate every performance claim.</p>
+            <p>The result: a comprehensive body of ASTM test data confirming 100 MPa compressive strength, 3,000°F thermal resistance, significantly reduced carbon emissions versus regular cement, and 100+ year service life — all independently validated and reproducible under standard testing conditions.</p>
+            <p>This rigorous scientific foundation ensures that engineers, specifiers, and regulatory bodies can rely on Cercrete's performance data with the same confidence as nuclear-grade materials.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-connector">
+        <div style="height:1px;flex:1;background:var(--grey-150);"></div>
+        <i class="fas fa-arrow-down" style="color:var(--blue-300);font-size:0.9rem;"></i>
+        <div style="height:1px;flex:1;background:var(--grey-150);"></div>
+      </div>
+
+      <!-- Chapter 4: Product family -->
+      <div class="journey-chapter full">
+        <div class="journey-chapter-accent" style="background:linear-gradient(90deg,var(--accent-gold),#E0BC5A,var(--accent-teal));"></div>
+        <div class="journey-chapter-inner">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:start;">
+            <div>
+              <div class="journey-chapter-icon" style="background:rgba(200,168,75,0.12);color:var(--accent-gold);"><i class="fas fa-layer-group"></i></div>
+              <div class="journey-chapter-label" style="color:var(--accent-gold);">The Product Family</div>
+              <h3 class="journey-chapter-title">One Chemistry,<br>Many Solutions</h3>
+              <div class="journey-chapter-body">
+                <p>What emerged from the commercialization effort is an entire family of ceramic-matrix products, each formulated to address specific limitations that regular cement cannot overcome.</p>
+                <p>By adapting the base inorganic chemistry to different admixture profiles and aggregate selections, Cercrete has developed products suited to sectors as diverse as:</p>
+                <ul style="list-style:disc;margin:var(--space-sm) 0 var(--space-sm);padding-left:1.4rem;">
+                  <li>Marine infrastructure</li>
+                  <li>Industrial repair and fireproofing</li>
+                  <li>Premium architectural construction</li>
+                  <li>Nuclear containment</li>
+                  <li>Offshore platforms</li>
+                  <li>Aerospace ground facilities</li>
+                </ul>
+                <p>A key advantage across all products: <strong>Cercrete self-cures in approximately 3 hours</strong> through an exothermic ceramic reaction — eliminating the 7-day wet curing requirement of conventional cement.</p>
+                <p>Every product in the Cercrete family shares the same foundational properties that earned the technology its government mandate: minimum CO₂ impact at point of production, extreme thermal stability, superior compressive performance, revolutionary 3-hour self-curing, and a service life that outlasts the structures built around it.</p>
+              </div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-label);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey-400);margin-bottom:var(--space-md);">Sectors Now Served</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);">
+                <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <i class="fas fa-radiation" style="color:var(--blue-600);font-size:0.9rem;width:16px;"></i>
+                  <span style="font-size:0.82rem;color:var(--blue-700);font-weight:500;">Nuclear &amp; Defense</span>
+                </div>
+                <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <i class="fas fa-water" style="color:var(--blue-600);font-size:0.9rem;width:16px;"></i>
+                  <span style="font-size:0.82rem;color:var(--blue-700);font-weight:500;">Marine &amp; Coastal</span>
+                </div>
+                <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <i class="fas fa-industry" style="color:var(--blue-600);font-size:0.9rem;width:16px;"></i>
+                  <span style="font-size:0.82rem;color:var(--blue-700);font-weight:500;">Industrial &amp; Refining</span>
+                </div>
+                <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <i class="fas fa-bridge" style="color:var(--blue-600);font-size:0.9rem;width:16px;"></i>
+                  <span style="font-size:0.82rem;color:var(--blue-700);font-weight:500;">Infrastructure</span>
+                </div>
+                <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <i class="fas fa-rocket" style="color:var(--blue-600);font-size:0.9rem;width:16px;"></i>
+                  <span style="font-size:0.82rem;color:var(--blue-700);font-weight:500;">Aerospace Ground</span>
+                </div>
+                <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <i class="fas fa-building" style="color:var(--blue-600);font-size:0.9rem;width:16px;"></i>
+                  <span style="font-size:0.82rem;color:var(--blue-700);font-weight:500;">Commercial Construction</span>
+                </div>
+                <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <i class="fas fa-fire" style="color:var(--blue-600);font-size:0.9rem;width:16px;"></i>
+                  <span style="font-size:0.82rem;color:var(--blue-700);font-weight:500;">Fireproofing &amp; Thermal</span>
+                </div>
+                <div style="background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <i class="fas fa-leaf" style="color:var(--accent-green);font-size:0.9rem;width:16px;"></i>
+                  <span style="font-size:0.82rem;color:var(--blue-700);font-weight:500;">Green Building</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 5: Where we are now -->
+      <div class="journey-connector">
+        <div style="height:1px;flex:1;background:var(--grey-150);"></div>
+        <i class="fas fa-arrow-down" style="color:var(--blue-300);font-size:0.9rem;"></i>
+        <div style="height:1px;flex:1;background:var(--grey-150);"></div>
+      </div>
+
+      <div class="journey-chapter full">
+        <div class="journey-chapter-accent" style="background:linear-gradient(90deg,var(--accent-green),var(--accent-teal),var(--blue-600));"></div>
+        <div class="journey-chapter-inner" style="text-align:center;padding:48px 60px;">
+          <div class="journey-chapter-icon" style="background:rgba(58,138,110,0.1);color:var(--accent-green);margin:0 auto var(--space-md);"><i class="fas fa-globe"></i></div>
+          <div class="journey-chapter-label" style="color:var(--accent-green);text-align:center;">Today &amp; Tomorrow</div>
+          <h3 class="journey-chapter-title" style="font-size:1.6rem;text-align:center;">Cercrete Today — Commercially Ready,<br>Globally Deployed</h3>
+          <p style="font-size:0.95rem;color:var(--grey-600);line-height:1.8;max-width:720px;margin:0 auto var(--space-xl);">
+            Today, Cercrete is a family of low-emission ceramic cement products, backed by independent ASTM testing, engineering university studies, and a decade and a half of nuclear-grade materials expertise. From its origins as a government-mandated radiation-attenuation solution, it has grown into a platform technology that addresses the construction industry's most urgent challenges — structural performance, thermal safety, environmental responsibility, and longevity — in a single, unified product family.
+          </p>
+          <div style="display:flex;justify-content:center;gap:var(--space-lg);flex-wrap:wrap;">
+            <a href="technical.html" class="btn btn-primary"><i class="fas fa-file-alt"></i> Technical Data</a>
+            <a href="case-studies.html" class="btn btn-secondary"><i class="fas fa-hard-hat"></i> View Projects</a>
+            <a href="contact.html" class="btn btn-ghost"><i class="fas fa-envelope"></i> Get in Touch</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP TEAM -->
+<section class="section bg-white" id="team">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Leadership</div>
+      <h2 class="section-title">The Team Behind the Technology</h2>
+      <p class="section-subtitle">A uniquely qualified group of career scientists, business leaders, and legal experts — united by a shared mission to redefine what cement technology can be.</p>
+    </div>
+
+    <!-- ── CO-FOUNDERS ── -->
+    <div style="margin-bottom:var(--space-md);" class="reveal">
+      <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--blue-500);margin-bottom:var(--space-lg);display:flex;align-items:center;gap:var(--space-md);">
+        <span>Co-Founders &amp; Executive Leadership</span>
+        <div style="flex:1;height:1px;background:var(--grey-150);"></div>
+      </div>
+    </div>
+
+    <div class="founders-grid reveal">
+
+      <!-- Jeff Selph -->
+      <div class="team-card founder">
+        <img class="team-avatar team-avatar-photo" src="images/team/jeff-selph.png" alt="Jeff Selph">
+        <div class="team-body">
+          <div class="team-name">Jeff Selph</div>
+          <div class="team-title">Co-Founder, CEO &amp; CTO</div>
+          <p class="team-bio">Two decades of hands-on ceramic cement development: co-founder of Grancrete and Priton, and former Chief Scientific Officer at Magphos, where he created five ceramic cement product lines.</p>
+          <div class="team-more" hidden><p class="team-bio">Jeff brings over two decades of hands-on ceramic cement development to Cercrete: he co-founded Grancrete, Inc. as Vice President of Technical Development, then served as Chief Scientific Officer at Magphos, where he created five new ceramic cement product lines spanning fire resistance, radioactive waste encasement, anti-corrosion coatings, and rapid concrete repair. He also co-founded Priton, a prefabricated housing panel company. A former Senior Research Investigator at GlaxoSmithKline, Jeff pairs deep materials science with a track record of taking ceramic cement technology from laboratory to field.</p></div>
+          <button type="button" class="team-more-btn" aria-expanded="false" onclick="teamMore(this)">Read more <i class="fas fa-chevron-down"></i></button>
+        </div>
+      </div>
+
+      <!-- Amine Alaoui -->
+      <div class="team-card founder">
+        <img class="team-avatar team-avatar-photo" src="images/team/amine-alaoui.png" alt="Amine Alaoui">
+        <div class="team-body">
+          <div class="team-name">Amine Alaoui</div>
+          <div class="team-title">Co-Founder &amp; COO</div>
+          <p class="team-bio">Leads operations and global marketing, bringing an international network of decision-makers, investors, and urban developers built through GOIDI and Links Mondial.</p>
+          <div class="team-more" hidden><p class="team-bio">Amine is leading operations and global marketing at Cercrete Global Solutions. He brings to that role a rare combination of credentials and reach: as HQ General Manager and Executive Director of The Global Innovations Development and Investment Inc. (GOIDI), an international scientific non-profit, and as Director of Links Mondial, an American/International liaison firm specializing in industrial acquisitions and global corporate expansion, Amine has built an international network of decision-makers, investors, and urban developers around the world — a network he now puts directly to work for Cercrete. A business administration graduate, certified data scientist, and LLM/ML specialist, he pairs that network with the technical fluency to evaluate and scale Cercrete's own technology.</p></div>
+          <button type="button" class="team-more-btn" aria-expanded="false" onclick="teamMore(this)">Read more <i class="fas fa-chevron-down"></i></button>
+        </div>
+      </div>
+
+      <!-- Ira Gould -->
+      <div class="team-card founder">
+        <img class="team-avatar team-avatar-photo" src="images/team/ira-gould.png" alt="Ira Gould">
+        <div class="team-body">
+          <div class="team-name">Ira Gould</div>
+          <div class="team-title">Co-Founder &amp; General Counsel</div>
+          <p class="team-bio">Oversees corporate structure, IP strategy, and contracts, backed by decades of construction-law litigation experience as a former equity partner at Holleb &amp; Coff.</p>
+          <div class="team-more" hidden><p class="team-bio">Ira is Co-Founder and General Counsel of Cercrete Global Solutions, overseeing the company's corporate structure, intellectual property strategy, and contractual framework. He brings decades of construction-law litigation experience to this role: an equity partner at Holleb &amp; Coff for seventeen years, where he chaired the Litigation &amp; Trial Department and led its Construction Law Group, followed by a term as Senior Litigation Counsel at Greenberg Traurig. A University of Illinois Chicago School of Law graduate who finished second in his class as Editor-in-Chief of the Law Review, Ira has contributed a chapter to a national construction-law treatise and ensures Cercrete operates with the legal rigor its nuclear, government, and international clients demand.</p></div>
+          <button type="button" class="team-more-btn" aria-expanded="false" onclick="teamMore(this)">Read more <i class="fas fa-chevron-down"></i></button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── TEAM ── -->
+    <div style="margin-bottom:var(--space-md);" class="reveal">
+      <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--grey-500);margin-bottom:var(--space-lg);display:flex;align-items:center;gap:var(--space-md);">
+        <span>Senior Management &amp; Directors <span style="text-transform:none;letter-spacing:0.02em;font-style:italic;color:var(--grey-400);">(Joining team upon relaunch)</span></span>
+        <div style="flex:1;height:1px;background:var(--grey-150);"></div>
+      </div>
+    </div>
+
+    <div class="team-members-grid reveal">
+
+      <!-- Dr. Greg Lucier -->
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#4A3A7A,#6A5A9A);">GL</div>
+        <div class="team-body">
+          <div class="team-name">Dr. Greg Lucier</div>
+          <div class="team-title">Technology Consultant</div>
+          <p class="team-bio">Specialist technology consultant supporting Cercrete's R&amp;D, product formulation, and technical validation programs. Brings academic and applied research expertise in advanced cementitious and ceramic materials systems.</p>
+        </div>
+      </div>
+
+      <!-- Perri Irmer -->
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#5A3A6A,#7A5A8A);">PI</div>
+        <div class="team-body">
+          <div class="team-name">Perri Irmer</div>
+          <div class="team-title">Director of US Corporate Strategy &amp; Client Relations — Chicago Operations</div>
+          <p class="team-bio">Leads US corporate strategy and client relations from Cercrete's Chicago operations hub. Responsible for cultivating key institutional, developer, and government client relationships and translating strategic goals into actionable market programs across North America.</p>
+        </div>
+      </div>
+
+      <!-- Derek de Necker -->
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1A4A5A,#2A6A7A);">DN</div>
+        <div class="team-body">
+          <div class="team-name">Derek de Necker</div>
+          <div class="team-title">Director of South African Region</div>
+          <p class="team-bio">Serves as Cercrete's liaison and strategy maker for the South African region. Drawing on deep market knowledge and experience onboarding companies entering the region, Derek shapes Cercrete's market entry and go-to-market strategy there.</p>
+        </div>
+      </div>
+
+      <!-- Charles Roth -->
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#4A5A2A,#6A7A3A);">CR</div>
+        <div class="team-body">
+          <div class="team-name">Charles Roth</div>
+          <div class="team-title">Co-Director of US Marketing &amp; Sales</div>
+          <p class="team-bio">Co-leads US marketing and sales operations, driving brand awareness, lead generation, and customer acquisition across Cercrete's core domestic markets. Brings deep expertise in construction materials marketing and technical sales to specification-driven channels.</p>
+        </div>
+      </div>
+
+      <!-- Richard Morawski -->
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#5A3A2A,#7A5A3A);">RM</div>
+        <div class="team-body">
+          <div class="team-name">Richard Morawski</div>
+          <div class="team-title">Director of Manufacturing</div>
+          <p class="team-bio">Leads Cercrete's manufacturing operations, quality control, and production scale-up programs. Responsible for ensuring that every batch of Cercrete product meets the stringent performance specifications validated by independent ASTM testing and engineering university studies.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── ADVISORY BOARD ── -->
+    <div class="advisory-banner reveal">
+      <div style="width:64px;height:64px;background:rgba(255,255,255,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.6rem;color:white;">
+        <i class="fas fa-star"></i>
+      </div>
+      <div style="flex:1;">
+        <div style="font-family:var(--font-label);font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--blue-200);margin-bottom:var(--space-sm);">World-Class Advisory Board</div>
+        <h3 style="font-family:var(--font-heading);font-size:1.4rem;color:white;margin-bottom:var(--space-sm);line-height:1.3;">Guided by Leaders in Construction, Business &amp; Government</h3>
+        <p style="font-size:0.875rem;color:var(--blue-200);line-height:1.7;max-width:640px;">CGS is supported by a world-class advisory board comprised of leaders in construction, business, government sectors, and high-level cement experts with strategic relationships across all target markets — whose collective experience and wisdom guide our path to global success.</p>
+      </div>
+      <div style="flex-shrink:0;">
+        <a href="contact.html" class="btn btn-ghost" style="color:white;border-color:rgba(255,255,255,0.35);white-space:nowrap;">
+          <i class="fas fa-envelope"></i> Get in Touch
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GLOBAL PRESENCE -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Global Presence</div>
+      <h2 class="section-title">Headquartered in the USA, Deployed Worldwide</h2>
+      <p class="section-subtitle" style="max-width:700px;margin:0 auto;">Cercrete Global Solutions is based in the United States, with an active international distribution network spanning multiple continents through a growing network of regional distribution and licensing partners.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-lg);margin-top:var(--space-xl);" class="reveal">
+      <div class="office-card">
+        <div class="office-flag"><svg viewBox="0 0 190 100" width="56" height="29.5" role="img" aria-label="United States flag" style="display:block;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,0.25);"><rect width="190" height="100" fill="#fff"/><rect y="0" width="190" height="7.69" fill="#B22234"/><rect y="15.38" width="190" height="7.69" fill="#B22234"/><rect y="30.77" width="190" height="7.69" fill="#B22234"/><rect y="46.15" width="190" height="7.69" fill="#B22234"/><rect y="61.54" width="190" height="7.69" fill="#B22234"/><rect y="76.92" width="190" height="7.69" fill="#B22234"/><rect y="92.31" width="190" height="7.69" fill="#B22234"/><rect width="76" height="53.85" fill="#3C3B6E"/><g fill="#fff"><circle cx="6.3" cy="5.4" r="2"/><circle cx="19" cy="5.4" r="2"/><circle cx="31.7" cy="5.4" r="2"/><circle cx="44.3" cy="5.4" r="2"/><circle cx="57" cy="5.4" r="2"/><circle cx="69.7" cy="5.4" r="2"/><circle cx="12.7" cy="10.8" r="2"/><circle cx="25.3" cy="10.8" r="2"/><circle cx="38" cy="10.8" r="2"/><circle cx="50.7" cy="10.8" r="2"/><circle cx="63.3" cy="10.8" r="2"/><circle cx="6.3" cy="16.2" r="2"/><circle cx="19" cy="16.2" r="2"/><circle cx="31.7" cy="16.2" r="2"/><circle cx="44.3" cy="16.2" r="2"/><circle cx="57" cy="16.2" r="2"/><circle cx="69.7" cy="16.2" r="2"/><circle cx="12.7" cy="21.5" r="2"/><circle cx="25.3" cy="21.5" r="2"/><circle cx="38" cy="21.5" r="2"/><circle cx="50.7" cy="21.5" r="2"/><circle cx="63.3" cy="21.5" r="2"/><circle cx="6.3" cy="26.9" r="2"/><circle cx="19" cy="26.9" r="2"/><circle cx="31.7" cy="26.9" r="2"/><circle cx="44.3" cy="26.9" r="2"/><circle cx="57" cy="26.9" r="2"/><circle cx="69.7" cy="26.9" r="2"/><circle cx="12.7" cy="32.3" r="2"/><circle cx="25.3" cy="32.3" r="2"/><circle cx="38" cy="32.3" r="2"/><circle cx="50.7" cy="32.3" r="2"/><circle cx="63.3" cy="32.3" r="2"/><circle cx="6.3" cy="37.7" r="2"/><circle cx="19" cy="37.7" r="2"/><circle cx="31.7" cy="37.7" r="2"/><circle cx="44.3" cy="37.7" r="2"/><circle cx="57" cy="37.7" r="2"/><circle cx="69.7" cy="37.7" r="2"/><circle cx="12.7" cy="43.1" r="2"/><circle cx="25.3" cy="43.1" r="2"/><circle cx="38" cy="43.1" r="2"/><circle cx="50.7" cy="43.1" r="2"/><circle cx="63.3" cy="43.1" r="2"/><circle cx="6.3" cy="48.5" r="2"/><circle cx="19" cy="48.5" r="2"/><circle cx="31.7" cy="48.5" r="2"/><circle cx="44.3" cy="48.5" r="2"/><circle cx="57" cy="48.5" r="2"/><circle cx="69.7" cy="48.5" r="2"/></g></svg></div>
+        <div class="office-city">Domestic</div>
+        <div class="office-type">Chicago, IL – Global HQ<br>Huntsville, TN - R&amp;D<br>Atlanta, GA - Sales &amp; Operations</div>
+        <div class="office-details">
+          Cercrete Global Solutions LLC<br>
+          USA
+        </div>
+      </div>
+      <div class="office-card">
+        <div class="office-flag">🌐</div>
+        <div class="office-city">International (Phase 2)</div>
+        <div class="office-type">Distribution &amp; Licensing Partners</div>
+        <div class="office-details">
+          Regional partners across The Americas,<br>
+          Europe, Asia, Africa, GCC and the Middle East
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIPS CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-eyebrow" style="justify-content:center;color:var(--blue-200);opacity:0.8;">Work With Us</div>
+    <h2 class="cta-title">Partner With Cercrete</h2>
+    <p class="cta-subtitle">We are actively seeking distribution partners, engineering consultants, and construction contractors to help deploy low-emission ceramic cement globally.</p>
+    <div class="cta-actions">
+      <a href="contact.html#partnership" class="btn btn-primary btn-lg"><i class="fas fa-handshake"></i> Partnership Enquiries</a>
+      <a href="contact.html" class="btn btn-lg" style="background:var(--blue-100);color:var(--blue-800);border:2px solid var(--blue-100);"><i class="fas fa-envelope"></i> General Contact</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Cercrete">
+          
+        </div>
+        <p class="footer-desc">Low-emission ceramic cement for demanding structural applications. Headquartered in Chicago, Illinois.</p>
+        <div class="footer-cert"><span class="footer-cert-badge">ASTM Tested</span><span class="footer-cert-badge">Low CO₂</span><span class="footer-cert-badge">Nuclear-Origin Tech</span></div>
+      </div>
+      <div><div class="footer-col-title">Technology</div><div class="footer-links">
+        <a href="comparison.html" class="footer-link">Why Cercrete</a>
+        <a href="technical.html" class="footer-link">Technical Center</a>
+        <a href="calculator.html" class="footer-link">Calculators</a>
+      </div></div>
+      <div><div class="footer-col-title">Company</div><div class="footer-links">
+        <a href="about.html" class="footer-link">About</a>
+        <a href="case-studies.html" class="footer-link">Industries</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+      </div></div>
+      <div><div class="footer-col-title">About</div><div class="footer-links">
+        <a href="about.html#mission" class="footer-link">Mission</a>
+        <a href="about.html#team" class="footer-link">Leadership</a>
+        <a href="contact.html#partnership" class="footer-link">Partnerships</a>
+      </div></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Cercrete Global Solutions LLC. All rights reserved.</div>
+      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script>
+function teamMore(b){var m=b.previousElementSibling,o=b.getAttribute('aria-expanded')==='true';
+  m.hidden=o;if(m.previousElementSibling)m.previousElementSibling.hidden=!o;b.setAttribute('aria-expanded',!o);
+  b.firstChild.nodeValue=o?'Read more ':'Show less ';}
+</script>
+</body>
+</html>
