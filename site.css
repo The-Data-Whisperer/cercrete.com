@@ -401,3 +401,5 @@ button.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); 
 .split--contact { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(40px, 7vw, 104px); }
 @media (max-width: 900px) { .split--calc, .split--contact { grid-template-columns: minmax(0, 1fr); } }
 .tbl:not(.tbl-sm) .r { white-space: normal; }
+
+.field input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:20px;height:20px;padding:0;border-radius:0;accent-color:var(--clay);cursor:pointer}
