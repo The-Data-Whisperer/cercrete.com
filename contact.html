@@ -2,686 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Cercrete — Technical Consultation & Sample Requests</title>
-<meta name="description" content="Contact Cercrete Global Solutions for technical consultation, material samples, partnership enquiries, and project support.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="all.min.css">
-<link rel="stylesheet" href="style.css">
-<style>
-/* Contact type selector */
-.contact-types {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-sm);
-  margin-bottom: var(--space-xl);
-}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Cercrete Global Solutions</title>
+<meta name="description" content="Whether you have a specific project, need technical data, or want to explore partnership opportunities — our team responds within 48 hours.">
+<meta name="claude:search" content="Preview of a redesigned corporate website for Cercrete Global Solutions, a ceramic cement technology company. Seven pages: home, technology data, applications, comparison charts, a cost calculator, company and contact. Warm concrete-paper palette with steel-blue and clay accents, serif headlines and data tables.">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preload" href="newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 
-@media (max-width: 768px) { .contact-types { grid-template-columns: repeat(2, 1fr); } }
-
-.contact-type-btn {
-  padding: 20px 16px;
-  border: 1.5px solid var(--grey-200);
-  border-radius: var(--radius-md);
-  background: white;
-  cursor: pointer;
-  transition: all var(--transition-base);
-  text-align: center;
-}
-
-.contact-type-btn:hover {
-  border-color: var(--blue-300);
-  background: var(--blue-50);
-}
-
-.contact-type-btn.active {
-  border-color: var(--blue-600);
-  background: var(--blue-50);
-  box-shadow: 0 0 0 3px rgba(74,143,173,0.15);
-}
-
-.contact-type-icon {
-  font-size: 1.6rem;
-  margin-bottom: 8px;
-  display: block;
-}
-
-.contact-type-label {
-  font-family: var(--font-label);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--grey-600);
-}
-
-.contact-type-btn.active .contact-type-label {
-  color: var(--blue-700);
-}
-
-/* FAQ accordion */
-.faq-item {
-  border: 1px solid var(--grey-150);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  margin-bottom: var(--space-sm);
-  background: white;
-}
-
-.faq-question {
-  padding: 18px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  transition: background var(--transition-fast);
-  user-select: none;
-}
-
-.faq-question:hover { background: var(--grey-50); }
-
-.faq-question.open { background: var(--blue-50); }
-
-.faq-q-text {
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--grey-700);
-  flex: 1;
-  padding-right: var(--space-md);
-}
-
-.faq-question.open .faq-q-text { color: var(--blue-700); }
-
-.faq-chevron {
-  color: var(--grey-400);
-  transition: transform var(--transition-base);
-  flex-shrink: 0;
-}
-
-.faq-question.open .faq-chevron {
-  transform: rotate(180deg);
-  color: var(--blue-600);
-}
-
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height var(--transition-slow);
-}
-
-.faq-answer.open { max-height: 600px; }
-
-.faq-answer-inner {
-  padding: 0 24px 20px;
-  font-size: 0.875rem;
-  color: var(--grey-500);
-  line-height: 1.75;
-  border-top: 1px solid var(--grey-100);
-  padding-top: var(--space-md);
-}
-
-/* Contact form */
-.contact-form-wrapper {
-  background: white;
-  border: 1px solid var(--grey-150);
-  border-radius: var(--radius-xl);
-  padding: 40px 44px;
-  box-shadow: var(--shadow-md);
-}
-
-@media (max-width: 640px) {
-  .contact-form-wrapper { padding: 28px 20px; }
-}
-
-/* Office info card */
-.contact-info-card {
-  background: linear-gradient(160deg, var(--blue-800) 0%, var(--blue-700) 100%);
-  border-radius: var(--radius-xl);
-  padding: 40px 36px;
-  color: white;
-  height: 100%;
-}
-
-.contact-info-item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-md);
-  padding: var(--space-md) 0;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-
-.contact-info-item:last-of-type { border-bottom: none; }
-
-.contact-info-icon {
-  width: 36px; height: 36px;
-  background: rgba(255,255,255,0.1);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  flex-shrink: 0;
-  color: var(--blue-200);
-}
-
-.contact-info-label {
-  font-family: var(--font-label);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--blue-300);
-  margin-bottom: 3px;
-}
-
-.contact-info-value {
-  font-size: 0.875rem;
-  color: rgba(255,255,255,0.85);
-  line-height: 1.5;
-}
-
-/* Resource links */
-.resource-link {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: 14px 20px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--radius-sm);
-  color: var(--blue-100);
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: all var(--transition-fast);
-  text-decoration: none;
-  margin-bottom: var(--space-sm);
-}
-
-.resource-link:hover {
-  background: rgba(255,255,255,0.12);
-  color: white;
-}
-
-/* Success state */
-.form-success {
-  display: none;
-  text-align: center;
-  padding: var(--space-2xl);
-}
-
-.form-success i {
-  font-size: 3rem;
-  color: var(--accent-green);
-  margin-bottom: var(--space-lg);
-  display: block;
-}
-</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="index.html" aria-label="Cercrete Global Solutions — home"><img src="logo.png" alt="Cercrete Global Solutions" width="84" height="46"></a>
+  <nav class="nav" aria-label="Main"><a class="nl" href="technical.html">Technology</a><a class="nl" href="comparison.html">Why Cercrete</a><a class="nl" href="case-studies.html">Applications</a><a class="nl" href="calculator.html">Calculator<sup class="beta">Beta*</sup></a><a class="nl" href="about.html">Company</a><a class="nl active" href="contact.html">Contact</a><a class="btn btn--clay btn--sm" href="contact.html">Request a Sample</a></nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mnav" id="mnav"><a class="ml" href="technical.html"><span>Technology</span><span aria-hidden="true">→</span></a><a class="ml" href="comparison.html"><span>Why Cercrete</span><span aria-hidden="true">→</span></a><a class="ml" href="case-studies.html"><span>Applications</span><span aria-hidden="true">→</span></a><a class="ml" href="calculator.html"><span>Calculator<sup class="beta">Beta*</sup></span><span aria-hidden="true">→</span></a><a class="ml" href="about.html"><span>Company</span><span aria-hidden="true">→</span></a><a class="ml active" href="contact.html"><span>Contact</span><span aria-hidden="true">→</span></a><a class="btn btn--clay" href="contact.html">Request a Sample</a><p class="mmeta">+1 (404) 861-8023<br>amine@cercrete.com</p></div>
+<main id="main">
 
-<nav class="nav" id="mainNav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
-      <img src="logo.png" alt="Cercrete Global Solutions">
-    </a>
-    <div class="nav-links">
-      <a href="about.html" class="nav-link">About</a>
-      <a href="comparison.html" class="nav-link">Why Cercrete</a>
-      <a href="calculator.html" class="nav-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
-      <a href="technical.html" class="nav-link">Technical</a>
-      <a href="case-studies.html" class="nav-link">Industries</a>
-      <a href="contact.html" class="nav-link active">Contact</a>
-    </div>
-    <div class="nav-cta">
-      <a href="technical.html#downloads" class="btn-outline-sm">Data Sheets</a>
-      <a href="contact.html" class="btn-primary-sm">Request Sample</a>
-    </div>
-    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-<div class="nav-mobile" id="mobileNav">
-  <a href="about.html" class="nav-mobile-link">About</a>
-  <a href="comparison.html" class="nav-mobile-link">Why Cercrete</a>
-  <a href="calculator.html" class="nav-mobile-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
-  <a href="technical.html" class="nav-mobile-link">Technical Center</a>
-  <a href="case-studies.html" class="nav-mobile-link">Industries</a>
-  <a href="contact.html" class="nav-mobile-link active">Contact</a>
-</div>
+<section class="phead"><div class="wrap">
+  <p class="crumb"><a href="index.html">Home</a> / Contact</p>
+  <h1>Start the <em>conversation</em></h1>
+  <p class="lede">Whether you have a specific project, need technical data, or want to explore partnership opportunities — our team responds within 48 hours.</p>
+</div></section>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="page-hero-inner">
-    <div class="breadcrumb">
-      <a href="index.html">Home</a><span>›</span>
-      <span class="current">Contact</span>
-    </div>
-    <div class="page-hero-eyebrow">Get in Touch</div>
-    <h1 class="page-hero-title">Start the Conversation</h1>
-    <p class="page-hero-subtitle">Whether you have a specific project, need technical data, or want to explore partnership opportunities — our team responds within 48 hours.</p>
-  </div>
-</section>
-
-<!-- MAIN CONTACT -->
-<section class="section bg-light">
-  <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 380px;gap:var(--space-2xl);align-items:start;">
-
-      <!-- FORM SIDE -->
-      <div>
-        <div class="contact-form-wrapper reveal">
-          <h3 style="font-family:var(--font-heading);font-size:1.5rem;color:var(--blue-800);margin-bottom:4px;">Send a Message</h3>
-          <p style="color:var(--grey-400);font-size:0.875rem;margin-bottom:var(--space-xl);">Select your inquiry type and we'll route your message to the right team.</p>
-
-          <!-- Type selector -->
-          <div class="contact-types">
-            <div class="contact-type-btn active" onclick="selectType(this, 'technical')">
-              <span class="contact-type-icon">🔬</span>
-              <div class="contact-type-label">Technical Enquiry</div>
-            </div>
-            <div class="contact-type-btn" onclick="selectType(this, 'sample')" id="samples">
-              <span class="contact-type-icon">📦</span>
-              <div class="contact-type-label">Request Sample</div>
-            </div>
-            <div class="contact-type-btn" onclick="selectType(this, 'partnership')" id="partnership">
-              <span class="contact-type-icon">🤝</span>
-              <div class="contact-type-label">Partnership</div>
-            </div>
-            <div class="contact-type-btn" onclick="selectType(this, 'general')">
-              <span class="contact-type-icon">💬</span>
-              <div class="contact-type-label">General</div>
-            </div>
-          </div>
-
-          <!-- The form -->
-          <form id="contactForm" onsubmit="submitForm(event)">
-            <input type="hidden" id="enquiryType" value="technical">
-
-            <div class="grid-2" style="gap:var(--space-md);">
-              <div class="form-group">
-                <label class="form-label">First Name *</label>
-                <input type="text" class="form-control" id="firstName" placeholder="James" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Last Name *</label>
-                <input type="text" class="form-control" id="lastName" placeholder="Morrison" required>
-              </div>
-            </div>
-
-            <div class="grid-2" style="gap:var(--space-md);">
-              <div class="form-group">
-                <label class="form-label">Email Address *</label>
-                <input type="email" class="form-control" id="email" placeholder="j.morrison@firm.com" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Phone Number</label>
-                <input type="tel" class="form-control" id="phone" placeholder="+1 (555) 000-0000">
-              </div>
-            </div>
-
-            <div class="grid-2" style="gap:var(--space-md);">
-              <div class="form-group">
-                <label class="form-label">Company / Organization *</label>
-                <input type="text" class="form-control" id="company" placeholder="Engineering Firm" required>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Role</label>
-                <select class="form-control" id="role">
-                  <option value="">Select your role...</option>
-                  <option>Structural Engineer</option>
-                  <option>Civil Engineer</option>
-                  <option>Project Manager</option>
-                  <option>Procurement</option>
-                  <option>Sustainability Manager</option>
-                  <option>Contractor / Constructor</option>
-                  <option>Owner / Developer</option>
-                  <option>Research / Academic</option>
-                  <option>Other</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Dynamic fields based on enquiry type -->
-            <div id="projectFields">
-              <div class="form-group">
-                <label class="form-label">Project Type</label>
-                <select class="form-control" id="projectType">
-                  <option value="">Select application...</option>
-                  <option>Nuclear Infrastructure</option>
-                  <option>Marine / Offshore</option>
-                  <option>Industrial Facility</option>
-                  <option>Bridge / Infrastructure</option>
-                  <option>Energy / Renewables</option>
-                  <option>Premium Building</option>
-                  <option>Aerospace / Defense</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Estimated Concrete Volume (m³)</label>
-                <select class="form-control" id="volume">
-                  <option value="">Select range...</option>
-                  <option>&lt;100 m³</option>
-                  <option>100–500 m³</option>
-                  <option>500–2,000 m³</option>
-                  <option>2,000–10,000 m³</option>
-                  <option>&gt;10,000 m³</option>
-                  <option>Not yet determined</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Message *</label>
-              <textarea class="form-control" id="message" rows="5" placeholder="Describe your project requirements, performance needs, or question..." required style="resize:vertical;"></textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">How did you hear about us?</label>
-              <select class="form-control">
-                <option value="">Select...</option>
-                <option>Engineering colleague</option>
-                <option>Industry conference</option>
-                <option>Technical journal</option>
-                <option>Web search</option>
-                <option>LinkedIn</option>
-                <option>Trade publication</option>
-                <option>Other</option>
-              </select>
-            </div>
-
-            <div style="display:flex;align-items:flex-start;gap:var(--space-sm);margin-bottom:var(--space-xl);padding:var(--space-md);background:var(--grey-50);border-radius:var(--radius-sm);">
-              <input type="checkbox" id="consent" required style="margin-top:3px;accent-color:var(--blue-600);">
-              <label for="consent" style="font-size:0.8rem;color:var(--grey-500);line-height:1.6;cursor:pointer;">
-                I agree that Cercrete may use my information to respond to this enquiry and send relevant technical content. I can unsubscribe at any time. View our <a href="#" style="color:var(--blue-600);text-decoration:underline;">Privacy Policy</a>.
-              </label>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:16px;">
-              <i class="fas fa-paper-plane"></i> Send Message
-            </button>
-          </form>
-
-          <!-- Success state -->
-          <div class="form-success" id="formSuccess">
-            <i class="fas fa-check-circle"></i>
-            <h3 style="font-family:var(--font-heading);font-size:1.6rem;color:var(--blue-800);margin-bottom:var(--space-sm);">Message Received</h3>
-            <p style="color:var(--grey-500);margin-bottom:var(--space-xl);">Thank you for reaching out. Our engineering team will respond within 48 business hours. For urgent technical matters, please call +1 (404) 861-8023.</p>
-            <a href="index.html" class="btn btn-outline"><i class="fas fa-home"></i> Return to Homepage</a>
-          </div>
+<section class="sec" id="form" style="padding-top:clamp(40px,5vw,72px)"><div class="wrap">
+  <div class="split split--contact">
+    <div>
+      <div id="formWrap">
+        <h2 style="font-size:clamp(1.8rem,3vw,2.4rem)">Send a message</h2>
+        <p style="margin:14px 0 26px">Select your inquiry type and we’ll route your message to the right team.</p>
+        <div class="chips" id="types" role="radiogroup" aria-label="Inquiry type" style="margin-bottom:30px">
+          <button type="button" class="chip on" data-type="technical">Technical enquiry</button><button type="button" class="chip" data-type="sample">Request sample</button><button type="button" class="chip" data-type="partnership" id="partnership">Partnership</button><button type="button" class="chip" data-type="general" id="samples">General</button>
         </div>
+        <form id="contactForm" class="form" novalidate>
+          <input type="hidden" id="enquiryType" value="technical">
+          <div class="field"><label for="firstName">First name *</label><input id="firstName" autocomplete="given-name" placeholder="James" required></div>
+          <div class="field"><label for="lastName">Last name *</label><input id="lastName" autocomplete="family-name" placeholder="Morrison" required></div>
+          <div class="field"><label for="email">Email address *</label><input type="email" id="email" autocomplete="email" placeholder="j.morrison@firm.com" required></div>
+          <div class="field"><label for="phone">Phone number</label><input type="tel" id="phone" autocomplete="tel" placeholder="+1 (555) 000-0000"></div>
+          <div class="field"><label for="company">Company / organization *</label><input id="company" autocomplete="organization" placeholder="Engineering Firm" required></div>
+          <div class="field"><label for="role">Role</label><select id="role"><option value="">Select your role...</option><option>Structural Engineer</option><option>Civil Engineer</option><option>Project Manager</option><option>Procurement</option><option>Sustainability Manager</option><option>Contractor / Constructor</option><option>Owner / Developer</option><option>Research / Academic</option><option>Other</option></select></div>
+          <div class="field"><label for="projectType">Project type</label><select id="projectType"><option value="">Select application...</option><option>Nuclear Infrastructure</option><option>Marine / Offshore</option><option>Industrial Facility</option><option>Bridge / Infrastructure</option><option>Energy / Renewables</option><option>Premium Building</option><option>Aerospace / Defense</option><option>Other</option></select></div>
+          <div class="field"><label for="volume">Estimated concrete volume (m³)</label><select id="volume"><option value="">Select range...</option><option>&lt;100 m³</option><option>100–500 m³</option><option>500–2,000 m³</option><option>2,000–10,000 m³</option><option>&gt;10,000 m³</option><option>Not yet determined</option></select></div>
+          <div class="field full"><label for="message">Message *</label><textarea id="message" required></textarea></div>
+          <div class="field full"><label for="hear">How did you hear about us?</label><select id="hear"><option value="">Select...</option><option>Engineering colleague</option><option>Industry conference</option><option>Technical journal</option><option>Web search</option><option>LinkedIn</option><option>Trade publication</option><option>Other</option></select></div>
+          <div class="field full" style="flex-direction:row;gap:12px;align-items:flex-start"><input type="checkbox" id="consent" required style="width:20px;height:20px;margin-top:3px;flex:none"><label for="consent" style="flex:1;min-width:0;text-transform:none;letter-spacing:0;font-family:var(--f-body);font-size:.9rem;color:var(--text)">I agree that Cercrete may use my information to respond to this enquiry and send relevant technical content. I can unsubscribe at any time. View our <a class="tlink" href="#">Privacy Policy</a>.</label></div>
+          <div class="field full"><p id="formErr" role="alert" style="color:var(--beta);font-size:.92rem;display:none"></p><div><button class="btn btn--clay" type="submit" id="sendBtn">Send message <span class="arr">→</span></button></div></div>
+        </form>
       </div>
-
-      <!-- INFO SIDE -->
-      <div class="reveal">
-        <div class="contact-info-card">
-          <h3 style="font-family:var(--font-heading);font-size:1.4rem;color:white;margin-bottom:var(--space-lg);">Contact Information</h3>
-
-          <div class="contact-info-item">
-            <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
-            <div>
-              <div class="contact-info-label">Headquarters</div>
-              <div class="contact-info-value">Chicago, Illinois, USA</div>
-            </div>
-          </div>
-
-          <div class="contact-info-item">
-            <div class="contact-info-icon"><i class="fas fa-industry"></i></div>
-            <div>
-              <div class="contact-info-label">Operations &amp; Communications</div>
-              <div class="contact-info-value">420 Technology Parkway<br>Peachtree Corners, STE 300-500<br>Georgia, USA</div>
-            </div>
-          </div>
-
-          <div class="contact-info-item">
-            <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
-            <div>
-              <div class="contact-info-label">Main Switchboard</div>
-              <div class="contact-info-value">+1 (404) 861-8023<br>+1 (919) 641-3358</div>
-            </div>
-          </div>
-
-          <div class="contact-info-item">
-            <div class="contact-info-icon"><i class="fas fa-flask"></i></div>
-            <div>
-              <div class="contact-info-label">Technical Enquiries</div>
-              <div class="contact-info-value"><a href="mailto:Jeff@cercrete.com" style="color:white;">Jeff@cercrete.com</a></div>
-            </div>
-          </div>
-
-          <div class="contact-info-item">
-            <div class="contact-info-icon"><i class="fas fa-balance-scale"></i></div>
-            <div>
-              <div class="contact-info-label">Legal</div>
-              <div class="contact-info-value"><a href="mailto:Ira@cercrete.com" style="color:white;">Ira@cercrete.com</a></div>
-            </div>
-          </div>
-
-          <div class="contact-info-item">
-            <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
-            <div>
-              <div class="contact-info-label">Response Time</div>
-              <div class="contact-info-value">Within 48 business hours</div>
-            </div>
-          </div>
-
-          <div style="margin-top:var(--space-xl);">
-            <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue-300);margin-bottom:var(--space-md);">Quick Resources</div>
-            <a href="technical.html#downloads" class="resource-link">
-              <i class="fas fa-file-pdf"></i> Download Data Sheets
-            </a>
-            <a href="calculator.html" class="resource-link">
-              <i class="fas fa-calculator"></i> Material Calculator
-            </a>
-            <a href="comparison.html" class="resource-link">
-              <i class="fas fa-table"></i> Full Performance Comparison
-            </a>
-            <a href="case-studies.html" class="resource-link">
-              <i class="fas fa-hard-hat"></i> View Project Case Studies
-            </a>
-          </div>
-
-          <div style="margin-top:var(--space-xl);padding-top:var(--space-lg);border-top:1px solid rgba(255,255,255,0.08);">
-            <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue-300);margin-bottom:var(--space-md);">Regional Offices <span style="opacity:0.6;">(Coming Soon)</span></div>
-            <div style="font-size:0.82rem;color:rgba(255,255,255,0.7);display:flex;flex-direction:column;gap:8px;">
-              <div>🇲🇦 <span>Casablanca, Morocco <span style="opacity:0.5;font-size:0.72rem;">(Coming Soon)</span></span></div>
-              <div>🇰🇳 <span>St. Kitts / Nevis <span style="opacity:0.5;font-size:0.72rem;">(Coming Soon)</span></span></div>
-              <div>🇩🇴 <span>Dominican Republic <span style="opacity:0.5;font-size:0.72rem;">(Coming Soon)</span></span></div>
-              <div>🇦🇪 <span>Dubai, UAE <span style="opacity:0.5;font-size:0.72rem;">(Coming Soon)</span></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="section bg-white" id="technical">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-eyebrow">Common Questions</div>
-      <h2 class="section-title">Frequently Asked Questions</h2>
-      <p class="section-subtitle">Quick answers to the questions our engineering and procurement teams receive most often.</p>
-    </div>
-
-    <div class="grid-2 reveal" style="gap:var(--space-xl);">
-      <div>
-        <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-q-text">What is the minimum order quantity for Cercrete?</span>
-            <i class="fas fa-chevron-down faq-chevron"></i>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">For standard structural grades (C80, C100, C120), the minimum order is 20 tonnes per delivery. For specialty formulations (nuclear, marine XS2, industrial XA3), minimum order is 50 tonnes to allow for batch certification. Sample quantities of 25–50 kg are available for laboratory qualification programs — please use the sample request form.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-q-text">Can Cercrete be substituted directly for regular cement?</span>
-            <i class="fas fa-chevron-down faq-chevron"></i>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Not on a straight volume-for-volume basis. Cercrete requires a custom mix design due to different chemistry, water demand, and setting characteristics. Our engineers will provide a project-specific mix design — typically taking 2–3 weeks including trial batches. Standard construction equipment (transit mixers, pumps, vibrators) is fully compatible.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-q-text">Is Cercrete compatible with standard concrete admixtures?</span>
-            <i class="fas fa-chevron-down faq-chevron"></i>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Cercrete is compatible with polycarboxylate ether (PCE) based superplasticizers, which are our standard specification. Lignosulfonate and naphthalene-based admixtures are not compatible and will cause significant retardation. Most commercial PCE admixtures (BASF MasterGlenium, Sika ViscoCrete, Grace ADVA series) have been pre-qualified. For other admixtures, compatibility testing takes approximately 2 weeks.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-q-text">What is the lead time from order to delivery?</span>
-            <i class="fas fa-chevron-down faq-chevron"></i>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Standard grade delivery within USA: 3–5 weeks from order. Specialty grades (nuclear, marine): 6–8 weeks including batch certification. International delivery: 8–14 weeks depending on location — we maintain stock in Rotterdam and Singapore to serve European and Asia-Pacific markets at shorter lead times. Urgent supply can be arranged — contact us to discuss.</div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-q-text">How do I obtain certification documentation for my project?</span>
-            <i class="fas fa-chevron-down faq-chevron"></i>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Each batch delivery is accompanied by: Certificate of Conformity, Third-party test report (ASTM C109/C348), Batch-specific mix design, and Safety Data Sheet. For nuclear applications: NRC 10 CFR 50 Appendix B quality documentation is provided. For LEED projects: Environmental Product Declaration (ISO 21930) is available on request. Contact our technical team for a documentation checklist tailored to your specification requirements.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-q-text">What on-site technical support is available?</span>
-            <i class="fas fa-chevron-down faq-chevron"></i>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">For orders over 500m³, Cercrete includes one visit by a qualified application engineer at no additional charge. This engineer will review trial batch results, advise on placement methodology, and confirm QA procedures. For extended on-site support beyond the initial visit, rates are available on request. Remote technical support via video call is available for all projects throughout the construction program.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-q-text">Is Cercrete approved for use in potable water infrastructure?</span>
-            <i class="fas fa-chevron-down faq-chevron"></i>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Yes. Cercrete has been independently tested under NSF/ANSI 61 for drinking water system components in the USA, and WRAS approval is in progress in the UK. The ceramic matrix is inherently non-leaching. Contact us for the NSF 61 test certificate. Water treatment and reservoir applications are a growing sector for Cercrete due to its exceptional water resistance and chemical stability.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-question" onclick="toggleFaq(this)">
-            <span class="faq-q-text">How does pricing compare to regular cement?</span>
-            <i class="fas fa-chevron-down faq-chevron"></i>
-          </div>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Cercrete's material cost is 35–50% higher per tonne than regular cement. However, the total cost of ownership is consistently 38–42% lower over 50 years because: (1) structural sections can be 25–40% smaller, reducing volume used; (2) maintenance and repair costs are near-zero; (3) minimum CO₂ impact significantly reduces carbon tax liability (currently $50–150/tonne CO₂ in most regulated markets). Use our ROI calculator for a project-specific analysis.</div>
-          </div>
-        </div>
+      <div id="formSuccess" style="display:none" tabindex="-1">
+        <p class="eyebrow">Received</p><h2 style="font-size:clamp(1.8rem,3vw,2.4rem)">Message received</h2>
+        <p class="lede" style="margin:18px 0 28px">Thank you for reaching out. Our engineering team will respond within 48 business hours. For urgent technical matters, please call +1 (404) 861-8023.</p>
+        <a class="btn btn--ghost" href="index.html">Return to homepage</a>
       </div>
     </div>
+    <aside>
+      <h3 style="margin-bottom:20px">Contact information</h3>
+      <dl class="kv" style="--x:1">
+        <div style="display:block"><dt class="k label" style="margin-bottom:6px">Headquarters</dt><dd class="v" style="text-align:left">Chicago, Illinois, USA</dd></div>
+        <div style="display:block"><dt class="k label" style="margin-bottom:6px">Operations &amp; communications</dt><dd class="v" style="text-align:left;font-weight:400">420 Technology Parkway<br>Peachtree Corners, STE 300-500<br>Georgia, USA</dd></div>
+        <div style="display:block"><dt class="k label" style="margin-bottom:6px">Main switchboard</dt><dd class="v" style="text-align:left"><a href="tel:+14048618023">+1 (404) 861-8023</a><br><a href="tel:+19196413358">+1 (919) 641-3358</a></dd></div>
+        <div style="display:block"><dt class="k label" style="margin-bottom:6px">Technical enquiries</dt><dd class="v" style="text-align:left"><a class="tlink" href="mailto:Jeff@cercrete.com">Jeff@cercrete.com</a></dd></div>
+        <div style="display:block"><dt class="k label" style="margin-bottom:6px">Legal</dt><dd class="v" style="text-align:left"><a class="tlink" href="mailto:Ira@cercrete.com">Ira@cercrete.com</a></dd></div>
+        <div style="display:block"><dt class="k label" style="margin-bottom:6px">Response time</dt><dd class="v" style="text-align:left">Within 48 business hours</dd></div>
+      </dl>
+      <h4 style="margin:36px 0 14px">Quick resources</h4>
+      <ul style="line-height:2.1"><li><a class="more" href="technical.html#downloads">Download data sheets <span class="arr">→</span></a></li><li><a class="more" href="calculator.html">Material calculator <span class="arr">→</span></a></li><li><a class="more" href="comparison.html">Full performance comparison <span class="arr">→</span></a></li><li><a class="more" href="case-studies.html">View project case studies <span class="arr">→</span></a></li></ul>
+      <h4 style="margin:36px 0 6px">Regional offices <span class="tag tag--clay" style="vertical-align:3px;margin-left:6px">Coming soon</span></h4>
+      <dl class="kv" style="margin-top:10px"><div><dt class="k" style="flex:1">Casablanca, Morocco</dt></div><div><dt class="k" style="flex:1">St. Kitts / Nevis</dt></div><div><dt class="k" style="flex:1">Dominican Republic</dt></div><div><dt class="k" style="flex:1">Dubai, UAE</dt></div></dl>
+    </aside>
   </div>
-</section>
+</div></section>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <img src="logo.png" alt="Cercrete">
-          
-        </div>
-        <p class="footer-desc">Low-emission ceramic cement for demanding structural applications. Headquartered in Chicago, Illinois.</p>
-        <div class="footer-cert"><span class="footer-cert-badge">ASTM Tested</span><span class="footer-cert-badge">Low CO₂</span><span class="footer-cert-badge">Nuclear-Origin Tech</span></div>
-      </div>
-      <div><div class="footer-col-title">Technology</div><div class="footer-links">
-        <a href="comparison.html" class="footer-link">Why Cercrete</a>
-        <a href="technical.html" class="footer-link">Technical Center</a>
-        <a href="calculator.html" class="footer-link">Calculators</a>
-      </div></div>
-      <div><div class="footer-col-title">Company</div><div class="footer-links">
-        <a href="about.html" class="footer-link">About</a>
-        <a href="case-studies.html" class="footer-link">Industries</a>
-        <a href="contact.html" class="footer-link">Contact</a>
-      </div></div>
-      <div><div class="footer-col-title">Contact</div><div class="footer-links">
-        <a href="contact.html" class="footer-link">Technical Enquiry</a>
-        <a href="contact.html#samples" class="footer-link">Request Sample</a>
-        <a href="contact.html#partnership" class="footer-link">Partnerships</a>
-      </div></div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2025 Cercrete Global Solutions LLC. All rights reserved.</div>
-      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
-    </div>
+<section class="sec sec--paper2" id="faq"><div class="wrap"><div class="split">
+  <div class="rv sticky"><p class="eyebrow">Common questions</p><h2>Frequently asked questions</h2><p class="lede" style="margin-top:20px">Quick answers to the questions our engineering and procurement teams receive most often.</p></div>
+  <div class="faq rv"><details><summary>What is the minimum order quantity for Cercrete?</summary><div><p>Order sizes depend on the product and the project. Small quantities are available for repairs, pilots and laboratory qualification, and bulk supply is arranged per project. Tell us what you are building and we will quote the right quantity and product.</p></div></details><details><summary>Can Cercrete be substituted directly for regular cement?</summary><div><p>Not on a straight volume-for-volume basis. Cercrete is a specialty ceramic system with its own mix design: for example, the NC State University structural testing used 25% Cercrete, 15% sand and 60% stone by weight at a water-to-Cercrete ratio of about 0.31. Our engineers provide a project-specific mix design. It can be poured, pumped or sprayed, and works with volumetric mixers and standard placing and finishing equipment.</p></div></details><details><summary>Is Cercrete compatible with standard concrete admixtures?</summary><div><p>Compatibility depends on the product and the admixture, so it is confirmed by testing rather than assumed. Tell us which admixtures your project specifies and our technical team will advise before you order.</p></div></details><details><summary>What is the lead time from order to delivery?</summary><div><p>Lead time depends on the product, quantity and destination. Cercrete is blended from dry inorganic powders, so supply can be arranged through regional blending close to the project. Contact us with your schedule and we will confirm timing.</p></div></details><details><summary>How do I obtain certification documentation for my project?</summary><div><p>Technical data sheets and safety data sheets are available on request, and independent ASTM test reports are available to qualified parties. Environmental product documentation can be provided on request. We are also updating ASTM testing to current standard editions as part of our approval pathway with public agencies. Contact our technical team for a documentation list matched to your specification.</p></div></details><details><summary>What on-site technical support is available?</summary><div><p>Technical support and contractor training are part of how we supply Cercrete. Our engineers can review trial batches, advise on placement and curing, and support quality control during construction. The scope depends on the size of the project, so tell us about yours.</p></div></details><details><summary>Is Cercrete approved for use in potable water infrastructure?</summary><div><p>Cercrete has been used in water-handling structures, including a dam leak repair in Honduras and water tanks. Drinking-water certification requirements differ by country and project, so contact us with your specific requirement and we will advise on testing and documentation.</p></div></details><details><summary>How does pricing compare to regular cement?</summary><div><p>Pricing is quoted per project, because it depends on the product, volume, application and site conditions. Cercrete is a specialty ceramic cement, so its material price differs from commodity cement. Over the life of a structure, its durability, low maintenance and rapid curing lower the total cost of ownership. Contact us and we will prepare a project-specific quotation and cost comparison.</p></div></details></div>
+</div></div></section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-top">
+    <div><a class="brand" href="index.html"><img src="logo.png" alt="Cercrete Global Solutions" width="84" height="46"></a>
+    <p class="ftr-desc">Low-emission ceramic cement for infrastructure, marine, industrial and specialty construction. Headquartered in the USA, deployed worldwide.</p></div>
+    <div><h5>Technology</h5><ul><li><a href="technical.html#specifications">Specifications</a></li><li><a href="technical.html#performance">Performance</a></li><li><a href="technical.html#certifications">Testing &amp; certification</a></li><li><a href="technical.html#downloads">Data sheets</a></li><li><a href="comparison.html">Why Cercrete</a></li></ul></div>
+    <div><h5>Work with us</h5><ul><li><a href="case-studies.html">Applications</a></li><li><a href="calculator.html">Calculator (Beta)</a></li><li><a href="contact.html">Request a sample</a></li><li><a href="contact.html#faq">FAQ</a></li></ul></div>
+    <div><h5>Company</h5><ul><li><a href="about.html#mission">Mission</a></li><li><a href="about.html#team">Leadership</a></li><li><a href="about.html#reach">Offices</a></li><li><a href="contact.html">Contact</a></li></ul></div>
   </div>
-</footer>
-
-<script src="nav.js"></script>
+  <div class="ftr-bot"><span>© 2026 Cercrete Global Solutions LLC. All rights reserved.</span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></nav></div>
+</div></footer>
+<script src="site.js"></script>
 <script>
-// Type selector
-function selectType(el, type) {
-  document.querySelectorAll('.contact-type-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById('enquiryType').value = type;
-
-  // Show/hide project fields
-  const projectFields = document.getElementById('projectFields');
-  if (type === 'general' || type === 'partnership') {
-    projectFields.style.display = 'none';
-  } else {
-    projectFields.style.display = 'block';
-  }
-}
-
-// FAQ accordion
-function toggleFaq(el) {
-  const answer = el.nextElementSibling;
-  const isOpen = el.classList.contains('open');
-
-  // Close all
-  document.querySelectorAll('.faq-question.open').forEach(q => {
-    q.classList.remove('open');
-    q.nextElementSibling.classList.remove('open');
+(function(){
+  // Where inquiries go. Until a form service is connected (ENDPOINT), the form opens the visitor's email app addressed to this inbox.
+  var ENDPOINT = ''; var TO = 'amine@cercrete.com';
+  var types=document.querySelectorAll('#types .chip'), hid=document.getElementById('enquiryType');
+  var labels={technical:'Technical enquiry',sample:'Sample request',partnership:'Partnership enquiry',general:'General enquiry'};
+  function setType(t){ if(!labels[t]) return; hid.value=t; types.forEach(function(b){ b.classList.toggle('on',b.dataset.type===t); b.setAttribute('aria-pressed',b.dataset.type===t); }); }
+  types.forEach(function(b){ b.addEventListener('click',function(){ setType(b.dataset.type); }); });
+  var q=new URLSearchParams(location.search).get('type'); if(q) setType(q);
+  var f=document.getElementById('contactForm'), err=document.getElementById('formErr');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.style.display='none';
+    var need=['firstName','lastName','email','company','message'], bad=null;
+    need.forEach(function(id){ var el=document.getElementById(id); if(!el.value.trim()&&!bad) bad=el; });
+    if(bad){ err.textContent='Please complete the required fields.'; err.style.display='block'; bad.focus(); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('email').value)){ err.textContent='Please enter a valid email address.'; err.style.display='block'; document.getElementById('email').focus(); return; }
+    if(!document.getElementById('consent').checked){ err.textContent='Please tick the consent box so we can respond.'; err.style.display='block'; return; }
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var data={type:labels[hid.value],name:v('firstName')+' '+v('lastName'),email:v('email'),phone:v('phone'),company:v('company'),role:v('role'),projectType:v('projectType'),volume:v('volume'),hear:v('hear'),message:v('message')};
+    function done(){ document.getElementById('formWrap').style.display='none'; var s=document.getElementById('formSuccess'); s.style.display='block'; s.focus(); window.scrollTo({top:s.getBoundingClientRect().top+scrollY-120,behavior:'smooth'}); }
+    if(ENDPOINT){
+      var btn=document.getElementById('sendBtn'); btn.disabled=true; btn.textContent='Sending…';
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){ if(!r.ok) throw 0; done(); }).catch(function(){ btn.disabled=false; btn.textContent='Send message'; err.textContent='Sorry — that did not send. Please email '+TO+' or call +1 (404) 861-8023.'; err.style.display='block'; });
+    } else {
+      var body=Object.keys(data).filter(function(k){return k!=='type'&&data[k];}).map(function(k){return k+': '+data[k];}).join('\n');
+      location.href='mailto:'+TO+'?subject='+encodeURIComponent('[Website] '+data.type+' — '+data.company)+'&body='+encodeURIComponent(body);
+      done();
+    }
   });
-
-  // Open this one if it was closed
-  if (!isOpen) {
-    el.classList.add('open');
-    answer.classList.add('open');
-  }
-}
-
-// Form submission (prototype - no backend)
-function submitForm(e) {
-  e.preventDefault();
-
-  const btn = e.target.querySelector('button[type="submit"]');
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-  btn.disabled = true;
-
-  // Simulate sending
-  setTimeout(() => {
-    document.getElementById('contactForm').style.display = 'none';
-    document.getElementById('formSuccess').style.display = 'block';
-  }, 1800);
-}
-
-// Handle hash-based type selection
-if (window.location.hash === '#samples') {
-  const sampleBtn = document.querySelectorAll('.contact-type-btn')[1];
-  if (sampleBtn) { sampleBtn.click(); window.scrollTo(0, 400); }
-}
-if (window.location.hash === '#partnership') {
-  const partnerBtn = document.querySelectorAll('.contact-type-btn')[2];
-  if (partnerBtn) { partnerBtn.click(); window.scrollTo(0, 400); }
-}
+})();
 </script>
 </body>
 </html>

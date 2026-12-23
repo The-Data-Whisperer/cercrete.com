@@ -14,14 +14,6 @@
 (function (global) {
   var CC = {};
 
-  /* Tiered planning price (US$ per short ton of Cercrete) by order size. Edit to update the whole site. */
-  CC.TIERS = [
-    { id: 'small',  name: 'Small project',  maxTons: 100,      price: 2500, label: 'under 100 tons' },
-    { id: 'medium', name: 'Medium project', maxTons: 500,      price: 1800, label: '100–500 tons' },
-    { id: 'large',  name: 'Large project',  maxTons: Infinity, price: 1500, label: 'over 500 tons' }
-  ];
-  CC.tierFor = function (tons) { for (var i = 0; i < CC.TIERS.length; i++) if (tons <= CC.TIERS[i].maxTons) return CC.TIERS[i]; return CC.TIERS[2]; };
-  CC.DEFAULT_PRICE_PER_TON = CC.TIERS[0].price;
   CC.CONCRETE_UNIT_WT = 147;         // lb/ft3 (CFL 2008 average 147.3)
   CC.MORTAR_UNIT_WT = 135;           // lb/ft3 (sand mortar / spray, planning value)
   CC.WC_CONCRETE = 0.31;             // water / Cercrete by weight (CFL optimum 0.31-0.32)
@@ -65,10 +57,6 @@
     };
   };
 
-  CC.cost = function (psi, type, pricePerTon) {
-    var q = CC.perYard(psi, type);
-    return q.binderTons * (pricePerTon || CC.DEFAULT_PRICE_PER_TON);
-  };
 
   /* Applications — ordered: infrastructure repair, marine, residential/commercial, then others.
      type: 'concrete' (sand+stone) or 'mortar' (sand only: spray / thin overlay) */
