@@ -95,8 +95,8 @@
 <script src="site.js"></script>
 <script>
 (function(){
-  // Where inquiries go. Until a form service is connected (ENDPOINT), the form opens the visitor's email app addressed to this inbox.
-  var ENDPOINT = ''; var TO = 'amine@cercrete.com';
+  // Where inquiries go. Submissions are delivered by FormSubmit to this inbox; if the service is unreachable the visitor is asked to email directly.
+  var ENDPOINT = 'https://formsubmit.co/ajax/amine@cercrete.com'; var TO = 'amine@cercrete.com';
   var types=document.querySelectorAll('#types .chip'), hid=document.getElementById('enquiryType');
   var labels={technical:'Technical enquiry',sample:'Sample request',partnership:'Partnership enquiry',general:'General enquiry'};
   function setType(t){ if(!labels[t]) return; hid.value=t; types.forEach(function(b){ b.classList.toggle('on',b.dataset.type===t); b.setAttribute('aria-pressed',b.dataset.type===t); }); }
@@ -115,7 +115,7 @@
     function done(){ document.getElementById('formWrap').style.display='none'; var s=document.getElementById('formSuccess'); s.style.display='block'; s.focus(); window.scrollTo({top:s.getBoundingClientRect().top+scrollY-120,behavior:'smooth'}); }
     if(ENDPOINT){
       var btn=document.getElementById('sendBtn'); btn.disabled=true; btn.textContent='Sending…';
-      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){ if(!r.ok) throw 0; done(); }).catch(function(){ btn.disabled=false; btn.textContent='Send message'; err.textContent='Sorry — that did not send. Please email '+TO+' or call +1 (404) 861-8023.'; err.style.display='block'; });
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({_subject:'[Website] '+data.type+' — '+data.company,_template:'table',_captcha:'false'},data))}).then(function(r){ return r.json().then(function(j){ if(!r.ok||String(j.success)!=='true') throw 0; done(); }); }).catch(function(){ btn.disabled=false; btn.textContent='Send message'; err.textContent='Sorry — that did not send. Please email '+TO+' or call +1 (404) 861-8023.'; err.style.display='block'; });
     } else {
       var body=Object.keys(data).filter(function(k){return k!=='type'&&data[k];}).map(function(k){return k+': '+data[k];}).join('\n');
       location.href='mailto:'+TO+'?subject='+encodeURIComponent('[Website] '+data.type+' — '+data.company)+'&body='+encodeURIComponent(body);
