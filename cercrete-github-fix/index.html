@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cercrete Global Solutions — Low-Emission Ceramic Cement Technology</title>
+<meta name="description" content="Cercrete's ceramic cement delivers minimum CO₂ impact, 3× the compressive strength of regular cement, and superior durability for premium specialty applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HOME-SPECIFIC STYLES ── */
+
+/* Application Grid */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--grey-150);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.app-cell {
+  background: white;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  transition: background var(--transition-base);
+  cursor: default;
+}
+
+.app-cell:hover { background: var(--grey-50); }
+
+.app-cell-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--blue-600);
+}
+
+.app-cell-name {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-700);
+  font-weight: 600;
+}
+
+.app-cell-desc {
+  font-size: 0.82rem;
+  color: var(--grey-400);
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .apps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .apps-grid { grid-template-columns: 1fr; }
+}
+
+/* Mini comparison strip */
+.compare-strip {
+  background: white;
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.compare-strip-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  background: var(--blue-800);
+  padding: 14px 24px;
+}
+
+.compare-strip-header span {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-200);
+  text-align: center;
+}
+
+.compare-strip-header span:first-child { text-align: left; }
+
+.compare-strip-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--grey-100);
+  align-items: center;
+  transition: background var(--transition-fast);
+}
+
+.compare-strip-row:last-child { border-bottom: none; }
+.compare-strip-row:hover { background: var(--grey-50); }
+
+.compare-strip-row span {
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.compare-strip-row span:first-child {
+  font-weight: 500;
+  color: var(--grey-700);
+  text-align: left;
+}
+
+.compare-strip-row .val-good { color: var(--blue-600); font-weight: 700; font-family: var(--font-mono); }
+.compare-strip-row .val-bad  { color: var(--grey-400); font-family: var(--font-mono); }
+
+/* Value proposition cards */
+.value-card {
+  padding: 32px 28px;
+  border-radius: var(--radius-lg);
+  background: white;
+  border: 1px solid var(--grey-150);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.value-card-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+
+.accent-blue  { background: linear-gradient(90deg, var(--blue-600), var(--blue-400)); }
+.accent-teal  { background: linear-gradient(90deg, var(--accent-teal), var(--blue-300)); }
+.accent-green { background: linear-gradient(90deg, var(--accent-green), #5AB897); }
+.accent-gold  { background: linear-gradient(90deg, var(--accent-gold), #E0BC5A); }
+
+.value-card-number {
+  font-family: var(--font-number);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--blue-100);
+  line-height: 1;
+  margin-bottom: 4px;
+  position: relative;
+  letter-spacing: 0.02em;
+}
+
+.value-card-number sup {
+  font-size: 1.5rem;
+  color: var(--blue-300);
+}
+
+.value-card-label {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey-400);
+  margin-bottom: var(--space-md);
+}
+
+.value-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--blue-800);
+  margin-bottom: var(--space-sm);
+}
+
+.value-card-text {
+  font-size: 0.875rem;
+  color: var(--grey-500);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Credentials row */
+.cred-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.cred-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cred-icon {
+  width: 36px; height: 36px;
+  background: var(--blue-50);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue-600);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.cred-text {}
+
+.cred-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--grey-700);
+  line-height: 1.2;
+}
+
+.cred-detail {
+  font-size: 0.75rem;
+  color: var(--grey-400);
+}
+
+/* Process steps */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: calc(12.5% + 20px);
+  right: calc(12.5% + 20px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-300), var(--blue-400), var(--blue-300));
+  z-index: 0;
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 0 16px;
+}
+
+.step-number {
+  width: 56px; height: 56px;
+  background: white;
+  border: 2px solid var(--blue-300);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--blue-600);
+  margin: 0 auto var(--space-md);
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition-base);
+}
+
+.process-step:hover .step-number {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+  color: white;
+  transform: scale(1.08);
+}
+
+.step-title {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--grey-700);
+  margin-bottom: 8px;
+}
+
+.step-desc {
+  font-size: 0.82rem;
+  color: var(--grey-400);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .process-steps { grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); }
+  .process-steps::before { display: none; }
+}
+
+/* CTA Section */
+.cta-section {
+  background: linear-gradient(160deg, var(--blue-900) 0%, var(--blue-800) 50%, var(--blue-700) 100%);
+  padding: 96px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  right: -100px;
+  top: -100px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: rgba(74,143,173,0.08);
+  border: 80px solid rgba(74,143,173,0.06);
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+
+.cta-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: white;
+  margin-bottom: var(--space-md);
+}
+
+.cta-subtitle {
+  font-size: 1.05rem;
+  color: var(--blue-100);
+  opacity: 0.8;
+  max-width: 560px;
+  margin: 0 auto var(--space-xl);
+  line-height: 1.7;
+}
+
+.cta-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Mini calculator preview */
+.mini-calc {
+  background: var(--grey-50);
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  max-width: 480px;
+}
+
+.mini-calc-title {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey-500);
+  margin-bottom: var(--space-md);
+}
+
+.mini-calc-result {
+  background: white;
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-top: var(--space-md);
+}
+
+.mini-calc-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.mini-result-item {
+  text-align: center;
+}
+
+.mini-result-val {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--blue-700);
+  line-height: 1;
+}
+
+.mini-result-label {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--grey-400);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Cercrete Global Solutions">
+    </a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link">About</a>
+      <a href="comparison.html" class="nav-link">Why Cercrete</a>
+      <a href="calculator.html" class="nav-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
+      <a href="technical.html" class="nav-link">Technical</a>
+      <a href="case-studies.html" class="nav-link">Industries</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="technical.html#downloads" class="btn-outline-sm">Data Sheets</a>
+      <a href="contact.html" class="btn-primary-sm">Request Sample</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="nav-mobile" id="mobileNav">
+  <a href="about.html" class="nav-mobile-link">About</a>
+  <a href="comparison.html" class="nav-mobile-link">Why Cercrete</a>
+  <a href="calculator.html" class="nav-mobile-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
+  <a href="technical.html" class="nav-mobile-link">Technical Center</a>
+  <a href="case-studies.html" class="nav-mobile-link">Industries</a>
+  <a href="contact.html" class="nav-mobile-link">Contact</a>
+  <div class="nav-mobile-cta">
+    <a href="technical.html#downloads" class="btn btn-ghost btn-sm" style="flex:1;justify-content:center;">Data Sheets</a>
+    <a href="contact.html" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;">Request Sample</a>
+  </div>
+</div>
+
+<!-- ── VIDEO GREETER ── -->
+<section class="video-greeter">
+  <video id="greeterVideo" autoplay muted loop playsinline poster="meet-cercrete-poster.jpg">
+    <source src="meet-cercrete-h264.mp4" type="video/mp4">
+  </video>
+  <div class="video-greeter-scrim"></div>
+  <div class="video-greeter-content">
+    <div class="video-greeter-eyebrow">Our Story</div>
+    <h2 class="video-greeter-title">Meet Cercrete</h2>
+  </div>
+</section>
+
+<div class="intro-lightbox" id="introLightbox" onclick="if(event.target===this){this.classList.remove('open');document.getElementById('introLightboxVideo').pause();}">
+  <button class="intro-lightbox-close" aria-label="Close video" onclick="document.getElementById('introLightbox').classList.remove('open');document.getElementById('introLightboxVideo').pause();">&times;</button>
+  <div class="intro-lightbox-inner">
+    <video id="introLightboxVideo" controls poster="meet-cercrete-poster.jpg">
+      <source src="meet-cercrete-h264.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+<script>
+  (function(){
+    var gv = document.getElementById('greeterVideo');
+    if (gv) {
+      var slowIt = function(){ gv.playbackRate = 0.6; };
+      gv.addEventListener('loadedmetadata', slowIt);
+      slowIt();
+    }
+  })();
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      var lb = document.getElementById('introLightbox');
+      if (lb && lb.classList.contains('open')) {
+        lb.classList.remove('open');
+        document.getElementById('introLightboxVideo').pause();
+      }
+    }
+  });
+</script>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <!-- Background video — large infrastructure construction -->
+  <video
+    autoplay muted loop playsinline
+    aria-hidden="true"
+    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.28;pointer-events:none;">
+    <source src="https://videos.pexels.com/video-files/2278095/2278095-uhd_2560_1440_24fps.mp4" type="video/mp4">
+    <source src="https://videos.pexels.com/video-files/1448735/1448735-uhd_2560_1440_25fps.mp4" type="video/mp4">
+  </video>
+  <!-- Gradient overlay keeps the existing dark blue tone and ensures text remains legible -->
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(17,40,57,0.72) 0%,rgba(26,61,84,0.62) 50%,rgba(35,78,105,0.60) 100%);pointer-events:none;"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Low-Emission Ceramic Cement Technology
+      </div>
+      <h1 class="hero-title">
+        The Future of<br>
+        <em>Structural Material</em><br>
+        Is Low-Carbon
+      </h1>
+      <p class="hero-subtitle">
+        Cercrete's ceramic cement delivers 3× the compressive strength of regular cement with minimal CO₂ impact and self-curing in minutes to under 3 hours. Built for infrastructure, fast, strong new construction and repair, marine, severe-weather protection, and premium specialty applications — a low-maintenance cementitious technology resistant to fire, water, salt, acid, blast, and ballistic impact.
+      </p>
+      <div class="hero-actions">
+        <a href="comparison.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-chart-bar"></i> Compare Performance
+        </a>
+        <a href="technical.html" class="btn btn-outline-light btn-lg">
+          <i class="fas fa-file-alt"></i> Technical Specs
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-panel hero-slides" id="heroSlides" aria-roledescription="carousel">
+        <div class="hs-track" id="hsTrack">
+          <div class="hs-slide"><img src="h01.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h02.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h03.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h04.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h05.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h06.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h07.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h08.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h09.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h10.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h11.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h12.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h13.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h14.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h15.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h16.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h17.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h18.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h19.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h20.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h21.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h22.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h23.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h24.jpg" alt="" loading="lazy"></div>
+          <div class="hs-slide"><img src="h25.jpg" alt="" loading="lazy"></div>
+        </div>
+        <div class="hs-dots" id="hsDots"></div>
+      </div>
+      <script>
+      (function(){var t=document.getElementById('hsTrack'),n=t.children.length,i=0,d=document.getElementById('hsDots');
+      for(var k=0;k<n;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));b.onclick=function(){go(k)};d.appendChild(b)})(k)}
+      function go(x){i=(x+n)%n;t.style.transform='translateX('+(-100*i)+'%)';[].forEach.call(d.children,function(b,j){b.className=j==i?'on':''})}
+      setInterval(function(){go(i+1)},4000);go(0);})();
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- ── STAT BAR ── -->
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-value">3×</div>
+      <div class="stat-label">Strength vs regular cement</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-value" style="font-size:1.4rem;">Low</div>
+      <div class="stat-label">CO₂ Impact</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-value"><span class="count-up" data-target="3000">3,000</span><span class="stat-unit">°F</span></div>
+      <div class="stat-label">Max Service Temp</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-value"><span class="count-up" data-target="100">100</span><span class="stat-unit">+</span></div>
+      <div class="stat-label">Year Service Life</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-value">&lt;3<span class="stat-unit"> hrs</span></div>
+      <div class="stat-label">Self-Cure</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── QUICK COMPARISON ── -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="reveal" style="max-width:900px;margin-bottom:var(--space-xl);">
+      <h2 class="section-title" style="text-align:left;">Outperforms on Every Critical Metric</h2>
+      <p style="color:var(--grey-500);line-height:1.7;margin-bottom:var(--space-lg);">
+        Head-to-head data demonstrates Cercrete's superiority across the properties that matter most for demanding structural applications.
+      </p>
+
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:start;">
+
+      <div class="reveal-left">
+        <div class="section-eyebrow" style="justify-content:flex-start;">
+          <span style="display:none;"></span>
+          Technical Comparison
+        </div>
+
+        <div class="compare-strip">
+          <div class="compare-strip-header">
+            <span>Property</span>
+            <span>Cercrete</span>
+            <span>Regular</span>
+          </div>
+          <div class="compare-strip-row">
+            <span>Compressive Strength</span>
+            <span class="val-good">100 MPa</span>
+            <span class="val-bad">40 MPa</span>
+          </div>
+          <div class="compare-strip-row">
+            <span>CO₂ Emissions</span>
+            <span class="val-good" style="color:var(--accent-green);">Min.</span>
+            <span class="val-bad">820 kg/t</span>
+          </div>
+          <div class="compare-strip-row">
+            <span>Thermal Resistance</span>
+            <span class="val-good">3,000°F</span>
+            <span class="val-bad">570°F</span>
+          </div>
+          <div class="compare-strip-row">
+            <span>Water Absorption</span>
+            <span class="val-good">0.8%</span>
+            <span class="val-bad">5.2%</span>
+          </div>
+          <div class="compare-strip-row">
+            <span>Service Life</span>
+            <span class="val-good">100+ Yrs</span>
+            <span class="val-bad">25 Yrs</span>
+          </div>
+          <div class="compare-strip-row">
+            <span>Chemical Resistance</span>
+            <span class="val-good" style="color:var(--accent-green);">Excellent</span>
+            <span class="val-bad">Poor</span>
+          </div>
+        </div>
+
+        <div style="margin-top:var(--space-lg);">
+          <a href="comparison.html" class="btn btn-primary">
+            <i class="fas fa-table"></i> Full Comparison Report
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="section-eyebrow" style="justify-content:flex-start;margin-bottom:var(--space-md);">
+          <span style="display:none;"></span>
+          Total Cost of Ownership
+        </div>
+        <p style="font-size:1.05rem;line-height:1.8;color:var(--grey-700);">A structure's true cost is measured across its whole life, not on the day it is poured. Cercrete's dense, chemically stable ceramic matrix shrugs off corrosion, sulfate and chloride attack, fire and thermal cycling, so the patching and early rehabilitation that drain budgets on regular concrete largely disappear. Less upkeep means fewer shutdowns and fewer replacement cycles.</p>
+        <p style="font-size:1.05rem;line-height:1.8;color:var(--grey-700);margin-top:var(--space-md);">With a design life of 100+ years, Cercrete spreads the initial investment across decades of dependable service, delivering a lower total cost of ownership and a lower lifetime carbon footprint.</p>
+        <p style="font-size:1.05rem;line-height:1.8;color:var(--grey-700);margin-top:var(--space-md);">It also bonds to itself and to virtually all construction materials, so no cold joints are needed. Paired with its strength and fast curing, that makes Cercrete the perfect repair material: one continuous, durable structure, back in service fast.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── VALUE PROPOSITIONS ── -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Core Advantages</div>
+      <h2 class="section-title">Why Cercrete Outperforms</h2>
+      <p class="section-subtitle">Five fundamental advantages that make Cercrete the material of choice for engineers demanding performance without compromise.</p>
+    </div>
+
+    <div class="grid-4 reveal" style="grid-template-columns:repeat(5,1fr);">
+      <div class="value-card">
+        <div class="value-card-accent accent-blue"></div>
+        <div class="value-card-number">3<sup>×</sup></div>
+        <div class="value-card-label">vs Regular Cement</div>
+        <div class="value-card-title">Superior Strength</div>
+        <p class="value-card-text">100 MPa compressive strength versus regular cement's 40 MPa — enabling thinner sections, reduced material use, and longer-span designs.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-card-accent accent-green"></div>
+        <div class="value-card-number">Min.</div>
+        <div class="value-card-label">CO₂ Impact</div>
+        <div class="value-card-title">Low-Carbon Production</div>
+        <p class="value-card-text">Cercrete's ceramic matrix process requires no calcination of limestone — dramatically reducing direct carbon emissions versus regular cement. Supports Paris Agreement targets.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-card-accent accent-teal"></div>
+        <div class="value-card-number">3000</div>
+        <div class="value-card-label">°F Thermal Resistance</div>
+        <div class="value-card-title">Extreme Conditions</div>
+        <p class="value-card-text">Ceramic matrix structure maintains integrity at temperatures and chemical exposures that destroy conventional cements — ideal for nuclear and industrial applications.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-card-accent accent-gold"></div>
+        <div class="value-card-number">100<sup>+</sup></div>
+        <div class="value-card-label">Year Service Life</div>
+        <div class="value-card-title">Proven Durability</div>
+        <p class="value-card-text">Independent lifecycle analysis confirms 100+ year service life with minimal maintenance — delivering total cost of ownership 40% below regular cement systems.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-card-accent" style="background:linear-gradient(90deg, var(--accent-green) 0%, var(--accent-teal) 100%);"></div>
+        <div class="value-card-number">3</div>
+        <div class="value-card-label">Hour Self-Cure</div>
+        <div class="value-card-title">Revolutionary Curing</div>
+        <p class="value-card-text">Exothermic ceramic chemistry self-heats and self-cures in ~3 hours — no wet curing, no plastic sheeting, no 7-day wait. Pour, finish, walk away.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PHOTO SHOWCASE ── -->
+<section class="section bg-light" style="padding-top:0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);margin-bottom:var(--space-md);">
+      <!-- Full-width top image -->
+      <div style="grid-column:1/-1;border-radius:var(--radius-xl);overflow:hidden;height:380px;position:relative;box-shadow:var(--shadow-xl);">
+        <img src="hero-nuclear-pour.jpg" alt="Cercrete ceramic cement being placed at a nuclear-grade structural application" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,61,84,0.72) 0%,rgba(26,61,84,0.15) 60%);display:flex;align-items:flex-end;padding:40px 48px;">
+          <div style="background:var(--blue-700);padding:20px 26px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.3);">
+            <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.85);margin-bottom:8px;">Nuclear-Grade Placement</div>
+            <div style="font-family:var(--font-heading);font-size:1.6rem;color:white;font-weight:600;line-height:1.2;max-width:440px;">Low-emission ceramic cement placed with precision under the world's most demanding structural standards.</div>
+          </div>
+        </div>
+      </div>
+      <!-- Two smaller images below -->
+      <div style="border-radius:var(--radius-xl);overflow:hidden;height:240px;position:relative;box-shadow:var(--shadow-lg);">
+        <img src="material-microstructure.jpg" alt="Ceramic microstructure of Cercrete cement — scientific material analysis" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(26,61,84,0.85) 100%);display:flex;align-items:flex-end;padding:20px 24px;">
+          <div style="background:var(--blue-700);padding:12px 16px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);">
+            <div style="font-family:var(--font-label);font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.85);">Material Science</div>
+            <div style="font-family:var(--font-heading);font-size:1rem;color:white;font-weight:600;">Crystalline Ceramic Microstructure</div>
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;height:240px;position:relative;box-shadow:var(--shadow-lg);">
+        <img src="lab-testing.jpg" alt="Independent ASTM laboratory testing of Cercrete high-strength concrete cylinders" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(26,61,84,0.85) 100%);display:flex;align-items:flex-end;padding:20px 24px;">
+          <div style="background:var(--blue-700);padding:12px 16px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);">
+            <div style="font-family:var(--font-label);font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.85);">Independent Validation</div>
+            <div style="font-family:var(--font-heading);font-size:1rem;color:white;font-weight:600;">ASTM-Certified Lab Testing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── APPLICATIONS ── -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Application Sectors</div>
+      <h2 class="section-title">Premium Specialty Applications</h2>
+      <p class="section-subtitle">Cercrete is engineered for the most demanding structural environments where standard cements are not viable.</p>
+    </div>
+
+    <div class="apps-grid reveal">
+      <div class="app-cell">
+        <div class="app-cell-icon"><i class="fas fa-atom"></i></div>
+        <div class="app-cell-name">Nuclear Infrastructure</div>
+        <p class="app-cell-desc">Radiation-hardened containment, spent fuel pools, and shield walls for power generation facilities.</p>
+      </div>
+      <div class="app-cell">
+        <div class="app-cell-icon"><i class="fas fa-rocket"></i></div>
+        <div class="app-cell-name">Aerospace & Defense</div>
+        <p class="app-cell-desc">Launch facilities, blast containment, and mission-critical concrete structures demanding extreme performance.</p>
+      </div>
+      <div class="app-cell">
+        <div class="app-cell-icon"><i class="fas fa-anchor"></i></div>
+        <div class="app-cell-name">Marine & Offshore</div>
+        <p class="app-cell-desc">Seawater-resistant foundations, offshore platforms, and tidal zone infrastructure with superior chloride resistance.</p>
+      </div>
+      <div class="app-cell">
+        <div class="app-cell-icon"><i class="fas fa-industry"></i></div>
+        <div class="app-cell-name">Industrial Facilities</div>
+        <p class="app-cell-desc">Chemical plants, smelters, and refinery structures requiring acid and thermal resistance.</p>
+      </div>
+      <div class="app-cell">
+        <div class="app-cell-icon"><i class="fas fa-bridge"></i></div>
+        <div class="app-cell-name">High-Performance Infrastructure</div>
+        <p class="app-cell-desc">Long-span bridges, highway pavements, and transport infrastructure demanding longevity.</p>
+      </div>
+      <div class="app-cell">
+        <div class="app-cell-icon"><i class="fas fa-building"></i></div>
+        <div class="app-cell-name">Premium Architecture</div>
+        <p class="app-cell-desc">Landmark buildings, museum-quality facades, and prestige construction requiring superior finish quality.</p>
+      </div>
+      <div class="app-cell">
+        <div class="app-cell-icon"><i class="fas fa-solar-panel"></i></div>
+        <div class="app-cell-name">Energy Infrastructure</div>
+        <p class="app-cell-desc">Wind turbine foundations, solar farm structures, and geothermal facility construction.</p>
+      </div>
+      <div class="app-cell">
+        <div class="app-cell-icon"><i class="fas fa-mountain"></i></div>
+        <div class="app-cell-name">Mining & Geotechnical</div>
+        <p class="app-cell-desc">Underground structures, mine shaft linings, and foundation systems in aggressive ground conditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PHOTO SLIDESHOW ── -->
+<style>
+.cx-show{background:linear-gradient(135deg,var(--blue-800),var(--blue-600));border-radius:20px;padding:18px 18px 14px;position:relative;box-shadow:0 12px 40px rgba(0,40,100,.25);}
+.cx-viewport{overflow:hidden;border-radius:12px;}
+.cx-track{display:flex;transition:transform .7s cubic-bezier(.4,0,.2,1);}
+.cx-slide{flex:0 0 100%;display:flex;align-items:center;justify-content:center;background:#fff;height:300px;}
+.cx-slide img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.cx-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--blue-800);font-size:1.1rem;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2;}
+.cx-btn:hover{background:#fff;}
+.cx-prev{left:10px;}.cx-next{right:10px;}
+.cx-dots{display:flex;justify-content:center;gap:10px;margin-top:16px;}
+.cx-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);cursor:pointer;}
+.cx-dots button.on{background:#fff;}
+@media(max-width:640px){.cx-slide{height:220px;}.cx-show{padding:16px 16px 14px;}}
+</style>
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="cx-show" id="cxShow" aria-roledescription="carousel" aria-label="Cercrete testing and applications">
+      <div class="cx-viewport"><div class="cx-track" id="cxTrack">
+        <div class="cx-slide"><img src="corrosion-testing.jpg" alt="Corrosion study testing setup, NC State University"></div>
+        <div class="cx-slide"><img src="corrosion-results.jpg" alt="Corrosion study results: ceramic concrete vs regular cement concrete"></div>
+        <div class="cx-slide"><img src="panel-install.jpg" alt="Crane lifting a precast panel onto a building"></div>
+        <div class="cx-slide"><img src="residence.jpg" alt="Residence built with Cercrete"></div>
+        <div class="cx-slide"><img src="rail-viaduct.jpg" alt="Rail viaduct infrastructure"></div>
+      </div></div>
+      <button class="cx-btn cx-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <button class="cx-btn cx-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+      <div class="cx-dots" id="cxDots"></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var t=document.getElementById('cxTrack'),n=t.children.length,i=0,d=document.getElementById('cxDots'),s=document.getElementById('cxShow'),h,paused=false;
+for(var k=0;k<n;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));b.onclick=function(){go(k)};d.appendChild(b)})(k)}
+function go(x){i=(x+n)%n;t.style.transform='translateX('+(-100*i)+'%)';[].forEach.call(d.children,function(b,j){b.className=j==i?'on':''})}
+s.querySelector('.cx-prev').onclick=function(){go(i-1)};s.querySelector('.cx-next').onclick=function(){go(i+1)};
+s.onmouseenter=function(){paused=true};s.onmouseleave=function(){paused=false};
+setInterval(function(){if(!paused)go(i+1)},4500);go(0);})();
+</script>
+
+<!-- ── PROCESS ── -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">How It Works</div>
+      <h2 class="section-title">From Specification to Delivery</h2>
+      <p class="section-subtitle">Our streamlined technical process ensures every project receives the exact material formulation required.</p>
+    </div>
+
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="step-number">01</div>
+        <div class="step-title">Technical Review</div>
+        <p class="step-desc">Cercrete engineers analyze your project specifications and performance requirements.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">02</div>
+        <div class="step-title">Pre-Mix &amp; Customized</div>
+        <p class="step-desc">Custom formulation engineered to meet your exact strength, thermal, and durability targets.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">03</div>
+        <div class="step-title">Qualification</div>
+        <p class="step-desc">Quality control on every batch.<br>Certification to applicable international standards.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">04</div>
+        <div class="step-title">Supply & Support</div>
+        <p class="step-desc">Reliable bulk supply with on-site technical support throughout the construction program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUICK ESTIMATE ── -->
+<section class="section bg-white">
+  <div class="container" style="max-width:680px;">
+      <div class="reveal">
+        <div class="section-eyebrow" style="justify-content:flex-start;margin-bottom:var(--space-md);">
+          <span style="display:none;"></span>
+          Quick Project Estimate
+        </div>
+
+        <div class="mini-calc">
+          <div class="mini-calc-title">Material Calculator Preview</div>
+
+          <div class="form-group">
+            <label class="form-label">Application</label>
+            <select class="form-control" id="miniAppType" onchange="miniAppChanged()"></select>
+          </div>
+
+          <div class="grid-2" style="gap:var(--space-md);">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Volume (cubic yards)</label>
+              <input type="number" class="form-control" id="miniVolume" value="100" min="1" oninput="updateMiniCalc()">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Design Strength</label>
+              <select class="form-control" id="miniStrength" onchange="updateMiniCalc()"></select>
+            </div>
+          </div>
+
+          <div class="mini-calc-result mt-md">
+            <div class="mini-calc-result-grid">
+              <div class="mini-result-item">
+                <div class="mini-result-val" id="miniCement">—</div>
+                <div class="mini-result-label">Tons Cercrete</div>
+              </div>
+              <div class="mini-result-item">
+                <div class="mini-result-val" id="miniPerYd">—</div>
+                <div class="mini-result-label">Cercrete $ / yd³</div>
+              </div>
+              <div class="mini-result-item">
+                <div class="mini-result-val" style="color:var(--accent-gold);" id="miniSaving">—</div>
+                <div class="mini-result-label">Material Cost (US$)</div>
+              </div>
+            </div>
+          </div>
+          <div id="miniProduct" style="margin-top:var(--space-sm);font-size:.78rem;color:var(--grey-400);text-align:center;"></div>
+          <div style="margin-top:var(--space-sm);font-size:.72rem;color:var(--grey-400);text-align:center;line-height:1.5;">Approximate calculation. Price steps down with order size (US$2,500 / 1,800 / 1,500 per ton). Final estimates are prepared per project.</div>
+
+          <div style="margin-top:var(--space-md);text-align:center;">
+            <a href="calculator.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">
+              <i class="fas fa-calculator"></i> Open Full Calculator
+            </a>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ── CREDENTIALS ── -->
+<section class="section-sm bg-white" style="border-top:1px solid var(--grey-100);border-bottom:1px solid var(--grey-100);">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:var(--space-2xl);flex-wrap:wrap;justify-content:space-between;">
+      <div>
+        <div class="font-label text-muted" style="margin-bottom:8px;">Technology Foundation</div>
+        <div class="cred-row">
+          <div class="cred-item">
+            <div class="cred-icon"><i class="fas fa-atom"></i></div>
+            <div class="cred-text">
+              <div class="cred-name">DOE / Argonne</div>
+              <div class="cred-detail">Government-Origin R&D</div>
+            </div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon"><i class="fas fa-flask"></i></div>
+            <div class="cred-text">
+              <div class="cred-name">ASTM Tested</div>
+              <div class="cred-detail">Independent Validation</div>
+            </div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon"><i class="fas fa-university"></i></div>
+            <div class="cred-text">
+              <div class="cred-name">University Studies</div>
+              <div class="cred-detail">Engineering Peer Review</div>
+            </div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-icon"><i class="fas fa-leaf"></i></div>
+            <div class="cred-text">
+              <div class="cred-name">Low CO₂</div>
+              <div class="cred-detail">Minimum CO₂ Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:right;">
+        <div class="font-label text-muted" style="margin-bottom:8px;">Target Sectors</div>
+        <div style="display:flex;gap:var(--space-md);align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+          <span class="badge badge-blue">Nuclear &amp; Defense</span>
+          <span class="badge badge-grey">Marine &amp; Offshore</span>
+          <span class="badge badge-green">Industrial &amp; Infrastructure</span>
+          <span class="badge badge-teal">Commercial Construction</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FIELD VALIDATION ── -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Independently Verified</div>
+      <h2 class="section-title">Proven by Science, Tested in the Field</h2>
+      <p class="section-subtitle" style="max-width:700px;margin:0 auto;">Cercrete's performance data is backed by independent ASTM testing<br>and engineering university studies — not marketing claims.</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="quote-card">
+        <div style="font-size:2rem;color:var(--blue-300);margin-bottom:var(--space-sm);"><i class="fas fa-atom"></i></div>
+        <p class="quote-text" style="font-style:normal;">Originally developed under a U.S. Department of Energy mandate to Argonne National Laboratory — where the technology was engineered to attenuate radiation and maintain structural integrity in the most demanding nuclear environments.</p>
+        <div class="quote-author">
+          <div class="quote-avatar" style="background:var(--blue-700);">DOE</div>
+          <div>
+            <div class="quote-name">Government-Origin Technology</div>
+            <div class="quote-role">U.S. Department of Energy / Argonne National Laboratory</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div style="font-size:2rem;color:var(--accent-green);margin-bottom:var(--space-sm);"><i class="fas fa-flask"></i></div>
+        <p class="quote-text" style="font-style:normal;">Performance validated through independent ASTM testing and engineering university studies — confirming 100 MPa compressive strength, 3,000°F thermal resistance, significantly reduced CO₂ emissions versus regular cement, and 100+ year service life under standard testing conditions.</p>
+        <div class="quote-author">
+          <div class="quote-avatar" style="background:var(--accent-green);">ASTM</div>
+          <div>
+            <div class="quote-name">ASTM-Standard Verified</div>
+            <div class="quote-role">Independent Engineering University Studies</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div style="font-size:2rem;color:var(--accent-teal);margin-bottom:var(--space-sm);"><i class="fas fa-industry"></i></div>
+        <p class="quote-text" style="font-style:normal;">Field-tested across nuclear, marine, industrial, and infrastructure applications — with products derived from a single proven ceramic chemistry that addresses limitations regular cement cannot overcome.</p>
+        <div class="quote-author">
+          <div class="quote-avatar" style="background:var(--accent-teal);">CGS</div>
+          <div>
+            <div class="quote-name">Multi-Sector Applications</div>
+            <div class="quote-role">Cercrete Global Solutions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-eyebrow" style="justify-content:center;color:var(--blue-200);opacity:0.8;">
+      Get Started
+    </div>
+    <h2 class="cta-title">Ready to Engineer With Minimum CO₂ Impact?</h2>
+    <p class="cta-subtitle">Connect with our technical team to discuss your project requirements and receive a custom material specification.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary btn-lg">
+        <i class="fas fa-envelope"></i> Request Technical Consultation
+      </a>
+      <a href="calculator.html" class="btn btn-outline-light btn-lg">
+        <i class="fas fa-calculator"></i> Run Project Calculator
+      </a>
+    </div>
+    <div style="margin-top:var(--space-xl);display:flex;gap:var(--space-xl);justify-content:center;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--blue-200);opacity:0.7;">
+        <i class="fas fa-check-circle" style="color:var(--accent-teal);"></i>
+        No commercial obligation
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--blue-200);opacity:0.7;">
+        <i class="fas fa-check-circle" style="color:var(--accent-teal);"></i>
+        Technical response within 48 hours
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--blue-200);opacity:0.7;">
+        <i class="fas fa-check-circle" style="color:var(--accent-teal);"></i>
+        Compliant with all major specs
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Cercrete">
+          <div>
+            </div>
+        </div>
+        <p class="footer-desc">Pioneering low-emission ceramic cement technology for the world's most demanding structural applications. Headquartered in the USA with global technical partnerships.</p>
+        <div class="footer-cert">
+          <span class="footer-cert-badge">ASTM Tested</span>
+          <span class="footer-cert-badge">Low CO₂</span>
+          <span class="footer-cert-badge">Nuclear-Origin Tech</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Technology</div>
+        <div class="footer-links">
+          <a href="comparison.html" class="footer-link">Why Cercrete</a>
+          <a href="technical.html" class="footer-link">Technical Specifications</a>
+          <a href="calculator.html" class="footer-link">Calculator Suite</a>
+          <a href="technical.html#downloads" class="footer-link">Data Sheets</a>
+          <a href="technical.html#certifications" class="footer-link">Certifications</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link">About Cercrete</a>
+          <a href="case-studies.html" class="footer-link">Industries</a>
+          <a href="about.html#team" class="footer-link">Leadership Team</a>
+          <a href="about.html#mission" class="footer-link">Sustainability Mission</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="contact.html" class="footer-link">Get in Touch</a>
+          <a href="contact.html#samples" class="footer-link">Request Samples</a>
+          <a href="contact.html#technical" class="footer-link">Technical Support</a>
+          <a href="contact.html#partnership" class="footer-link">Partnership Enquiries</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Cercrete Global Solutions LLC. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+<script src="cercrete-model.js"></script>
+<script>
+// ── HERO CHART ──
+(function buildHeroChart() {
+  const chart = document.getElementById('heroChart');
+  if (!chart) return;
+  const props = [
+    { label: 'Strength', cercrete: 90, trad: 33 },
+    { label: 'Thermal', cercrete: 100, trad: 21 },
+    { label: 'Durability', cercrete: 85, trad: 50 },
+    { label: 'Water Res.', cercrete: 95, trad: 40 },
+    { label: 'Eco Score', cercrete: 100, trad: 15 },
+  ];
+  chart.innerHTML = props.map(p => `
+    <div class="chart-bar-group">
+      <div class="chart-bar-wrap">
+        <div class="chart-bar cercrete" style="height:${p.cercrete}%" title="Cercrete: ${p.cercrete}%"></div>
+        <div class="chart-bar traditional" style="height:${p.trad}%" title="Regular: ${p.trad}%"></div>
+      </div>
+      <div class="chart-bar-label">${p.label}</div>
+    </div>
+  `).join('');
+})();
+
+// ── COUNT-UP ANIMATION ──
+function animateCounters() {
+  document.querySelectorAll('.count-up').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const duration = 1800;
+    const start = performance.now();
+    function update(ts) {
+      const progress = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(ease * target).toLocaleString();
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.closest('.stat-bar')) animateCounters();
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+
+// Trigger counter when stat bar is visible
+const statBar = document.querySelector('.stat-bar');
+if (statBar) {
+  const statObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCounters();
+      statObserver.disconnect();
+    }
+  }, { threshold: 0.3 });
+  statObserver.observe(statBar);
+}
+
+// ── MINI CALCULATOR ──
+(function(){
+  var C = CercreteModel, appSel = document.getElementById('miniAppType'), psiSel = document.getElementById('miniStrength');
+  C.GROUPS.forEach(function(g){
+    var og = document.createElement('optgroup'); og.label = g.name.split(' — ')[0];
+    C.APPS.filter(function(a){return a.g===g.id;}).forEach(function(a){
+      var o = document.createElement('option'); o.value = a.id; o.textContent = a.name; og.appendChild(o);
+    });
+    appSel.appendChild(og);
+  });
+  C.PSI_LEVELS.forEach(function(p){ var o = document.createElement('option'); o.value = p; o.textContent = C.num(p) + ' psi'; psiSel.appendChild(o); });
+  window.miniAppChanged = function(){ psiSel.value = C.appById(appSel.value).psi; updateMiniCalc(); };
+  window.updateMiniCalc = function(){
+    var a = C.appById(appSel.value), psi = parseFloat(psiSel.value);
+    var vol = parseFloat(document.getElementById('miniVolume').value) || 0;
+    var q = C.perYard(psi, a.type), tons = q.binderTons * vol;
+    document.getElementById('miniCement').textContent = C.num(tons, tons < 10 ? 2 : 1);
+    var pr = C.tierFor(tons).price;
+    document.getElementById('miniPerYd').textContent = C.usd(q.binderTons * pr);
+    document.getElementById('miniSaving').textContent = C.usd(tons * pr);
+    document.getElementById('miniProduct').textContent = 'Recommended: ' + a.prod + ' · ' + C.classFor(psi).name + (a.thin ? ' · per yd³ of mortar' : '');
+  };
+  appSel.value = 'seawall'; miniAppChanged();
+})();
+</script>
+</body>
+</html>

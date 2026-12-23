@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects & Case Studies — Cercrete Global Solutions</title>
+<meta name="description" content="Explore Cercrete projects from nuclear containment to offshore wind foundations — real-world proof of ceramic cement's superior performance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-xl);
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1.5px solid var(--grey-200);
+  border-radius: var(--radius-full);
+  color: var(--grey-500);
+  background: white;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+  border-color: var(--blue-300);
+  color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+.filter-btn.active {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: white;
+}
+
+/* Project cards */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (max-width: 1024px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .projects-grid { grid-template-columns: 1fr; } }
+
+.project-card {
+  background: white;
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card.hidden { display: none; }
+
+.project-card-img {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-card-img-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-card-img-bg { transform: scale(1.04); }
+
+.project-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26,61,84,0.3) 0%, rgba(26,61,84,0.7) 100%);
+}
+
+.project-card-sector {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  z-index: 2;
+}
+
+.project-card-featured {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  z-index: 2;
+}
+
+.project-card-body {
+  padding: 24px 24px 28px;
+}
+
+.project-card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  font-size: 0.78rem;
+  color: var(--grey-400);
+}
+
+.project-card-meta i { color: var(--blue-400); }
+
+.project-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--blue-800);
+  margin-bottom: var(--space-sm);
+  line-height: 1.3;
+}
+
+.project-card-desc {
+  font-size: 0.85rem;
+  color: var(--grey-500);
+  line-height: 1.65;
+  margin-bottom: var(--space-md);
+}
+
+.project-stats {
+  display: flex;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--grey-100);
+}
+
+.project-stat {
+  flex: 1;
+  text-align: center;
+}
+
+.project-stat-val {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--blue-700);
+  line-height: 1;
+}
+
+.project-stat-label {
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey-400);
+  margin-top: 3px;
+}
+
+/* Featured project */
+.featured-project {
+  background: linear-gradient(160deg, var(--blue-900) 0%, var(--blue-800) 100%);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: var(--space-2xl);
+  box-shadow: var(--shadow-xl);
+}
+
+.featured-project-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 420px;
+}
+
+.featured-project-content {
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-project-visual {
+  background: linear-gradient(135deg, rgba(74,143,173,0.15) 0%, rgba(26,61,84,0.8) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-project-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(74,143,173,0.2) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(43,171,184,0.15) 0%, transparent 40%);
+}
+
+.featured-viz {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.featured-viz-icon {
+  font-size: 5rem;
+  color: rgba(255,255,255,0.15);
+  display: block;
+  margin-bottom: var(--space-lg);
+}
+
+.featured-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.featured-stat {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.featured-stat-val {
+  font-family: var(--font-number);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.featured-stat-label {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-200);
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .featured-project-inner { grid-template-columns: 1fr; }
+  .featured-project-visual { display: none; }
+  .featured-project-content { padding: 36px 28px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Cercrete Global Solutions">
+    </a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link">About</a>
+      <a href="comparison.html" class="nav-link">Why Cercrete</a>
+      <a href="calculator.html" class="nav-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
+      <a href="technical.html" class="nav-link">Technical</a>
+      <a href="case-studies.html" class="nav-link active">Industries</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="technical.html#downloads" class="btn-outline-sm">Data Sheets</a>
+      <a href="contact.html" class="btn-primary-sm">Request Sample</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <a href="about.html" class="nav-mobile-link">About</a>
+  <a href="comparison.html" class="nav-mobile-link">Why Cercrete</a>
+  <a href="calculator.html" class="nav-mobile-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
+  <a href="technical.html" class="nav-mobile-link">Technical Center</a>
+  <a href="case-studies.html" class="nav-mobile-link active">Industries</a>
+  <a href="contact.html" class="nav-mobile-link">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>›</span>
+      <span class="current">Projects</span>
+    </div>
+    <div class="page-hero-eyebrow">Field Performance</div>
+    <h1 class="page-hero-title">Projects & Case Studies</h1>
+    <p class="page-hero-subtitle">Real-world proof of Cercrete's performance across nuclear, marine, aerospace, industrial, and premium construction applications worldwide.</p>
+  </div>
+</section>
+
+<!-- FEATURED APPLICATION -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-eyebrow reveal" style="justify-content:flex-start;margin-bottom:var(--space-lg);">Technology Origin</div>
+    <div class="featured-project reveal">
+      <div class="featured-project-inner">
+        <div class="featured-project-content">
+          <span class="badge badge-white" style="width:fit-content;margin-bottom:var(--space-md);">
+            <i class="fas fa-atom"></i> Nuclear Infrastructure — Origin Application
+          </span>
+          <h2 style="font-family:var(--font-heading);font-size:2rem;color:white;margin-bottom:var(--space-md);line-height:1.2;">
+            DOE / Argonne National Laboratory<br>Nuclear Containment Research
+          </h2>
+          <p style="color:var(--blue-100);opacity:0.8;line-height:1.7;margin-bottom:var(--space-lg);font-size:0.95rem;">
+            The technology at the core of Cercrete was born from a U.S. Department of Energy mandate to Argonne National Laboratory — to develop a cementitious material capable of reliably attenuating radiation and maintaining structural integrity in the most demanding nuclear environments. CEO Jeff Selph took a special interest in this technology early on, and went on to lead its commercialization: the ceramic mineral matrix was developed, validated, and proven at the highest level of performance requirements, then brought from the laboratory to real-world construction sites worldwide.
+          </p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md);margin-bottom:var(--space-lg);">
+            <div>
+              <div style="font-family:var(--font-number);font-size:1.5rem;font-weight:700;color:white;letter-spacing:0.02em;">15</div>
+              <div style="font-family:var(--font-label);font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-200);">Years of Government R&amp;D</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-number);font-size:1.5rem;font-weight:700;color:white;letter-spacing:0.02em;">100+</div>
+              <div style="font-family:var(--font-label);font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-200);">Year service life design</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-number);font-size:1.5rem;font-weight:700;color:white;letter-spacing:0.02em;">Low</div>
+              <div style="font-family:var(--font-label);font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-200);">CO₂ per tonne</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:var(--space-md);">
+            <a href="about.html#journey" class="btn btn-outline-light btn-sm"><i class="fas fa-book"></i> Our Technology Story</a>
+            <a href="contact.html" class="btn btn-primary btn-sm"><i class="fas fa-envelope"></i> Discuss Your Project</a>
+          </div>
+        </div>
+        <div class="featured-project-visual" style="background-image:url('hero-nuclear-pour.jpg');background-size:cover;background-position:center;position:relative;">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,61,84,0.65) 0%,rgba(26,61,84,0.4) 100%);"></div>
+          <div class="featured-viz">
+            <div class="featured-stats-grid">
+              <div class="featured-stat">
+                <div class="featured-stat-val">3.8</div>
+                <div class="featured-stat-label">g/cm³ density</div>
+              </div>
+              <div class="featured-stat">
+                <div class="featured-stat-val">100</div>
+                <div class="featured-stat-label">MPa strength</div>
+              </div>
+              <div class="featured-stat">
+                <div class="featured-stat-val">3000</div>
+                <div class="featured-stat-label">°F resistance</div>
+              </div>
+              <div class="featured-stat" style="color:var(--accent-teal);">
+                <div class="featured-stat-val" style="color:var(--accent-teal);">Low</div>
+                <div class="featured-stat-label">kg CO₂/tonne</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar reveal" id="filterBar">
+      <button class="filter-btn active" onclick="filterProjects('all')">All Projects</button>
+      <button class="filter-btn" onclick="filterProjects('nuclear')">Nuclear</button>
+      <button class="filter-btn" onclick="filterProjects('marine')">Marine / Offshore</button>
+      <button class="filter-btn" onclick="filterProjects('industrial')">Industrial</button>
+      <button class="filter-btn" onclick="filterProjects('infrastructure')">Infrastructure</button>
+      <button class="filter-btn" onclick="filterProjects('energy')">Energy</button>
+      <button class="filter-btn" onclick="filterProjects('building')">Premium Building</button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid" id="projectsGrid">
+
+      <!-- Application 1 -->
+      <div class="project-card" data-sector="nuclear">
+        <div class="project-card-img">
+          <div class="project-card-img-bg" style="background-image:url('nuclear-containment.jpg');background:linear-gradient(135deg,var(--blue-900),var(--blue-700));background-image:url('nuclear-containment.jpg');"></div>
+          <div class="project-card-img-overlay"></div>
+          <div class="project-card-sector"><span class="badge badge-white"><i class="fas fa-atom"></i> Nuclear</span></div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <i class="fas fa-shield-alt"></i> Radiation Containment
+          </div>
+          <h3 class="project-card-title">Nuclear Containment &amp; Shielding Structures</h3>
+          <p class="project-card-desc">Radiation-attenuating containment structures, spent fuel storage, and shield walls — the original application for which Cercrete's ceramic cement was developed under DOE mandate.</p>
+          <div class="project-stats">
+            <div class="project-stat">
+              <div class="project-stat-val">100 MPa</div>
+              <div class="project-stat-label">Compressive strength</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val">3.8 g/cm³</div>
+              <div class="project-stat-label">High density</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val" style="color:var(--accent-green);">Min.</div>
+              <div class="project-stat-label">CO₂ Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 2 -->
+      <div class="project-card" data-sector="residential disaster">
+        <div class="project-card-img">
+          <div class="project-card-img-bg" style="background-image:url('premium-building.jpg');background-size:cover;background-position:center;"></div>
+          <div class="project-card-img-overlay"></div>
+          <div class="project-card-sector"><span class="badge badge-white"><i class="fas fa-shield-alt"></i> Resilient</span></div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <i class="fas fa-home"></i> Weather Resistant
+          </div>
+          <h3 class="project-card-title">Weather Resistant Building</h3>
+          <p class="project-card-desc">Comprehensive multi-hazard protection for residential and commercial structures. Cercrete's Class A fire rating, exceptional flexural strength, and water resistance protect against fire, flood, hurricane-force winds, flying debris, and seismic forces — making properties insurable in high-risk regions like Florida and California.</p>
+          <div class="project-stats">
+            <div class="project-stat">
+              <div class="project-stat-val">Class A</div>
+              <div class="project-stat-label">Fire Rating</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val">18 MPa</div>
+              <div class="project-stat-label">Flexural Strength</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val" style="color:var(--accent-green);">Multi-Hazard</div>
+              <div class="project-stat-label">Protection</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 3 -->
+      <div class="project-card" data-sector="industrial chemical">
+        <div class="project-card-img">
+          <div class="project-card-img-bg" style="background-image:url('industrial-facility.jpg');background-size:cover;background-position:center;"></div>
+          <div class="project-card-img-overlay"></div>
+          <div class="project-card-sector"><span class="badge badge-white"><i class="fas fa-industry"></i> Industrial</span></div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <i class="fas fa-flask"></i> Chemical &amp; Refining
+          </div>
+          <h3 class="project-card-title">Industrial Containment &amp; Chemical Plants</h3>
+          <p class="project-card-desc">Secondary containment structures, acid-resistant floors, and process vessel surrounds for refineries, chemical plants, and smelting facilities — requiring high chemical resistance and thermal durability.</p>
+          <div class="project-stats">
+            <div class="project-stat">
+              <div class="project-stat-val">XA3</div>
+              <div class="project-stat-label">Chemical class</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val">3,000°F</div>
+              <div class="project-stat-label">Thermal resistance</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val" style="color:var(--accent-green);">Min.</div>
+              <div class="project-stat-label">CO₂ Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 4 -->
+      <div class="project-card" data-sector="infrastructure">
+        <div class="project-card-img">
+          <div class="project-card-img-bg" style="background-image:url('nuclear-pour.jpg');background-size:cover;background-position:center;"></div>
+          <div class="project-card-img-overlay"></div>
+          <div class="project-card-sector"><span class="badge badge-white"><i class="fas fa-bridge"></i> Infrastructure</span></div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <i class="fas fa-road"></i> Transport &amp; Civil
+          </div>
+          <h3 class="project-card-title">High-Performance Infrastructure</h3>
+          <p class="project-card-desc">Bridges, highway pavements, tunnel linings, and critical civil structures where longevity and reduced maintenance are essential. Cercrete's 100+ year service life translates to dramatically lower lifecycle costs.</p>
+          <div class="project-stats">
+            <div class="project-stat">
+              <div class="project-stat-val">100+</div>
+              <div class="project-stat-label">Year service life</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val">40%</div>
+              <div class="project-stat-label">Lower TCO</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val" style="color:var(--accent-green);">Min.</div>
+              <div class="project-stat-label">CO₂ Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 5 -->
+      <div class="project-card" data-sector="energy">
+        <div class="project-card-img">
+          <div class="project-card-img-bg" style="background-image:url('marine-platforms.jpg');background-size:cover;background-position:center;"></div>
+          <div class="project-card-img-overlay"></div>
+          <div class="project-card-sector"><span class="badge badge-white"><i class="fas fa-solar-panel"></i> Energy</span></div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <i class="fas fa-bolt"></i> Renewable &amp; Power
+          </div>
+          <h3 class="project-card-title">Energy &amp; Power Generation Facilities</h3>
+          <p class="project-card-desc">Foundations and structural elements for wind turbines, solar farms, geothermal plants, and conventional power facilities — where low-emission materials support green energy credentials end-to-end.</p>
+          <div class="project-stats">
+            <div class="project-stat">
+              <div class="project-stat-val">100 MPa</div>
+              <div class="project-stat-label">Compressive strength</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val" style="color:var(--accent-green);">Min.</div>
+              <div class="project-stat-label">CO₂ Impact</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val">100+yr</div>
+              <div class="project-stat-label">Service life</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 6 -->
+      <div class="project-card" data-sector="building">
+        <div class="project-card-img">
+          <div class="project-card-img-bg" style="background-image:url('premium-building.jpg');background-size:cover;background-position:center;"></div>
+          <div class="project-card-img-overlay"></div>
+          <div class="project-card-sector"><span class="badge badge-white"><i class="fas fa-building"></i> Building</span></div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <i class="fas fa-leaf"></i> Green &amp; Premium Construction
+          </div>
+          <h3 class="project-card-title">Premium &amp; Green Building Construction</h3>
+          <p class="project-card-desc">Landmark buildings, data centers, LEED-Potential developments, and prestige construction where low-emission cement credentials and superior performance add measurable value.</p>
+          <div class="project-stats">
+            <div class="project-stat">
+              <div class="project-stat-val">LEED</div>
+              <div class="project-stat-label">Compatible</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val">3×</div>
+              <div class="project-stat-label">Stronger than regular cement</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val" style="color:var(--accent-green);">Min.</div>
+              <div class="project-stat-label">CO₂ Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 7 -->
+      <div class="project-card" data-sector="marine offshore">
+        <div class="project-card-img">
+          <div class="project-card-img-bg" style="background-image:url('underwater-construction.jpg');background-size:cover;background-position:center;"></div>
+          <div class="project-card-img-overlay"></div>
+          <div class="project-card-sector"><span class="badge badge-white"><i class="fas fa-ship"></i> Offshore</span></div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <i class="fas fa-water"></i> Deep Water
+          </div>
+          <h3 class="project-card-title">Deep-Water &amp; Subsea Structures</h3>
+          <p class="project-card-desc">Subsea foundations, caissons, and deep-water platform elements requiring extraordinary compression resistance, long-term impermeability, and resistance to extreme hydrostatic pressure.</p>
+          <div class="project-stats">
+            <div class="project-stat">
+              <div class="project-stat-val">100 MPa</div>
+              <div class="project-stat-label">Compressive strength</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val">S1</div>
+              <div class="project-stat-label">Marine class</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val" style="color:var(--accent-green);">Min.</div>
+              <div class="project-stat-label">CO₂ Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 8 -->
+      <div class="project-card" data-sector="industrial">
+        <div class="project-card-img">
+          <div class="project-card-img-bg" style="background-image:url('lab-testing.jpg');background-size:cover;background-position:center;"></div>
+          <div class="project-card-img-overlay"></div>
+          <div class="project-card-sector"><span class="badge badge-white"><i class="fas fa-fire"></i> Industrial</span></div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <i class="fas fa-thermometer-full"></i> High-Temperature
+          </div>
+          <h3 class="project-card-title">Refractory &amp; High-Temperature Applications</h3>
+          <p class="project-card-desc">Furnace linings, kiln surrounds, and thermal processing vessel structures operating at continuous high temperatures — where Cercrete's 3,000°F thermal resistance provides a step-change in performance.</p>
+          <div class="project-stats">
+            <div class="project-stat">
+              <div class="project-stat-val">3,000°F</div>
+              <div class="project-stat-label">Thermal resistance</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val">Excellent</div>
+              <div class="project-stat-label">Shock resistance</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val" style="color:var(--accent-green);">Min.</div>
+              <div class="project-stat-label">CO₂ Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 9 -->
+      <div class="project-card" data-sector="nuclear">
+        <div class="project-card-img">
+          <div class="project-card-img-bg" style="background-image:url('industrial-facility.jpg');background-size:cover;background-position:center;"></div>
+          <div class="project-card-img-overlay"></div>
+          <div class="project-card-sector"><span class="badge badge-white"><i class="fas fa-rocket"></i> Defense</span></div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-meta">
+            <i class="fas fa-shield-alt"></i> Defense &amp; Aerospace
+          </div>
+          <h3 class="project-card-title">Defense &amp; Aerospace Ground Facilities</h3>
+          <p class="project-card-desc">Blast containment, launch pad structures, and hardened military facilities demanding the highest performance standards — consistent with Cercrete's government-origin technology pedigree.</p>
+          <div class="project-stats">
+            <div class="project-stat">
+              <div class="project-stat-val">100 MPa</div>
+              <div class="project-stat-label">Compressive strength</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val">3,000°F</div>
+              <div class="project-stat-label">Thermal resistance</div>
+            </div>
+            <div class="project-stat">
+              <div class="project-stat-val" style="color:var(--accent-green);">Min.</div>
+              <div class="project-stat-label">CO₂ Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- PERFORMANCE SUMMARY -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Technology At Work</div>
+      <h2 class="section-title">Why These Applications Matter</h2>
+      <p class="section-subtitle" style="max-width:680px;margin:0 auto;">Cercrete's ceramic cement technology originated from a U.S. Department of Energy mandate and has been independently validated across the most demanding structural conditions on Earth.</p>
+    </div>
+    <div class="grid-4 reveal">
+      <div style="text-align:center;padding:var(--space-xl);">
+        <div style="font-family:var(--font-number);font-size:3rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">100</div>
+        <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey-400);">MPa Compressive Strength</div>
+      </div>
+      <div style="text-align:center;padding:var(--space-xl);border-left:1px solid var(--grey-100);">
+        <div style="font-family:var(--font-number);font-size:3rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">3,000</div>
+        <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey-400);">°F Thermal Resistance</div>
+      </div>
+      <div style="text-align:center;padding:var(--space-xl);border-left:1px solid var(--grey-100);">
+        <div style="font-family:var(--font-number);font-size:3rem;font-weight:700;color:var(--accent-green);letter-spacing:0.02em;">Low</div>
+        <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey-400);">kg CO₂ per Tonne</div>
+      </div>
+      <div style="text-align:center;padding:var(--space-xl);border-left:1px solid var(--grey-100);">
+        <div style="font-family:var(--font-number);font-size:3rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">100+</div>
+        <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--grey-400);">Year Service Life</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="section bg-light" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom:var(--space-xl);">
+      <div class="section-eyebrow">Field Applications</div>
+      <h2 class="section-title">Performance Across Every Environment</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-md);" class="reveal">
+      <div style="border-radius:var(--radius-xl);overflow:hidden;height:220px;position:relative;box-shadow:var(--shadow-lg);">
+        <img src="nuclear-containment.jpg" alt="Nuclear containment structure — ceramic cement radiation shielding" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(26,61,84,0.9) 100%);display:flex;align-items:flex-end;padding:14px;">
+          <div style="background:rgba(8,20,34,0.88);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-family:var(--font-label);font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);">Nuclear Infrastructure</div>
+            <div style="font-family:var(--font-heading);font-size:0.95rem;color:white;font-weight:600;">Containment & Shielding</div>
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;height:220px;position:relative;box-shadow:var(--shadow-lg);">
+        <img src="offshore-wind.jpg" alt="Marine offshore concrete foundations — Class S1 seawater resistance" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(26,61,84,0.9) 100%);display:flex;align-items:flex-end;padding:14px;">
+          <div style="background:rgba(8,20,34,0.88);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-family:var(--font-label);font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);">Marine & Offshore</div>
+            <div style="font-family:var(--font-heading);font-size:0.95rem;color:white;font-weight:600;">Offshore Foundations</div>
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;height:220px;position:relative;box-shadow:var(--shadow-lg);">
+        <img src="industrial-facility.jpg" alt="Industrial chemical plant concrete containment — Class XA3 chemical resistance" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(26,61,84,0.9) 100%);display:flex;align-items:flex-end;padding:14px;">
+          <div style="background:rgba(8,20,34,0.88);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-family:var(--font-label);font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);">Industrial</div>
+            <div style="font-family:var(--font-heading);font-size:0.95rem;color:white;font-weight:600;">Chemical Containment</div>
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;height:220px;position:relative;box-shadow:var(--shadow-lg);">
+        <img src="nuclear-pour.jpg" alt="High-performance concrete bridge — ultra-long service life infrastructure" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(26,61,84,0.9) 100%);display:flex;align-items:flex-end;padding:14px;">
+          <div style="background:rgba(8,20,34,0.88);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-family:var(--font-label);font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);">Infrastructure</div>
+            <div style="font-family:var(--font-heading);font-size:0.95rem;color:white;font-weight:600;">Bridges & Highways</div>
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;height:220px;position:relative;box-shadow:var(--shadow-lg);">
+        <img src="lab-testing.jpg" alt="Independent ASTM testing — Cercrete ceramic cement validation" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(26,61,84,0.9) 100%);display:flex;align-items:flex-end;padding:14px;">
+          <div style="background:rgba(8,20,34,0.88);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-family:var(--font-label);font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);">Independent Testing</div>
+            <div style="font-family:var(--font-heading);font-size:0.95rem;color:white;font-weight:600;">ASTM-Certified Validation</div>
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius-xl);overflow:hidden;height:220px;position:relative;box-shadow:var(--shadow-lg);">
+        <img src="hero-nuclear-pour.jpg" alt="Cercrete ceramic cement placement — nuclear grade precision pour" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(26,61,84,0.9) 100%);display:flex;align-items:flex-end;padding:14px;">
+          <div style="background:rgba(8,20,34,0.88);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-family:var(--font-label);font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);">Low-Emission Placement</div>
+            <div style="font-family:var(--font-heading);font-size:0.95rem;color:white;font-weight:600;">Precision Concrete Placement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-title">Ready to Add Your Project?</h2>
+    <p class="cta-subtitle">Speak with our engineering team to explore how Cercrete can meet your next project's performance requirements.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-envelope"></i> Discuss Your Project</a>
+      <a href="calculator.html" class="btn btn-outline-light btn-lg" style="background:var(--blue-400);border-color:var(--blue-400);color:#fff;"><i class="fas fa-calculator"></i> Run Project Calculator</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Cercrete">
+          
+        </div>
+        <p class="footer-desc">Low-emission ceramic cement for demanding structural applications.</p>
+        <div class="footer-cert"><span class="footer-cert-badge">ASTM Tested</span><span class="footer-cert-badge">Low CO₂</span><span class="footer-cert-badge">Nuclear-Origin Tech</span></div>
+      </div>
+      <div><div class="footer-col-title">Technology</div><div class="footer-links">
+        <a href="comparison.html" class="footer-link">Why Cercrete</a>
+        <a href="technical.html" class="footer-link">Technical Center</a>
+        <a href="calculator.html" class="footer-link">Calculators</a>
+      </div></div>
+      <div><div class="footer-col-title">Company</div><div class="footer-links">
+        <a href="about.html" class="footer-link">About</a>
+        <a href="case-studies.html" class="footer-link">Industries</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+      </div></div>
+      <div><div class="footer-col-title">Sectors</div><div class="footer-links">
+        <a href="#" onclick="filterProjects('nuclear');return false;" class="footer-link">Nuclear</a>
+        <a href="#" onclick="filterProjects('marine');return false;" class="footer-link">Marine / Offshore</a>
+        <a href="#" onclick="filterProjects('industrial');return false;" class="footer-link">Industrial</a>
+        <a href="#" onclick="filterProjects('energy');return false;" class="footer-link">Energy</a>
+      </div></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Cercrete Global Solutions LLC. All rights reserved.</div>
+      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+<script>
+function filterProjects(sector) {
+  // Update filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+
+  // Filter cards
+  const cards = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    const cardSector = card.dataset.sector || '';
+    if (sector === 'all' || cardSector.includes(sector)) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+</script>
+</body>
+</html>

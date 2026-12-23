@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Center — Cercrete Global Solutions</title>
+<meta name="description" content="Comprehensive technical specifications, performance data, certifications, installation guidance, and downloadable data sheets for Cercrete ceramic cement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="all.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+.spec-card {
+  background: white;
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.spec-card-header {
+  background: var(--grey-50);
+  border-bottom: 1px solid var(--grey-150);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.spec-card-title {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-500);
+  font-weight: 600;
+}
+
+.spec-card-body {
+  padding: 0;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 24px;
+  border-bottom: 1px solid var(--grey-100);
+  gap: var(--space-md);
+}
+
+.spec-row:last-child { border-bottom: none; }
+.spec-row:hover { background: var(--grey-50); }
+
+.spec-prop {
+  font-size: 0.875rem;
+  color: var(--grey-600);
+  flex: 1;
+}
+
+.spec-val {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--blue-700);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.spec-unit {
+  font-size: 0.75rem;
+  color: var(--grey-400);
+  margin-left: 4px;
+}
+
+/* Download card */
+.download-card {
+  background: white;
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.download-card:hover {
+  border-color: var(--blue-300);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.download-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.dl-pdf { background: rgba(200,74,74,0.1); color: #C84A4A; }
+.dl-xls { background: rgba(58,138,110,0.1); color: var(--accent-green); }
+.dl-dwg { background: rgba(74,143,173,0.1); color: var(--blue-600); }
+.dl-doc { background: rgba(200,168,75,0.1); color: var(--accent-gold); }
+
+.download-info { flex: 1; }
+
+.download-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--grey-700);
+  margin-bottom: 2px;
+}
+
+.download-meta {
+  font-size: 0.78rem;
+  color: var(--grey-400);
+}
+
+.download-badge {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.dl-new { background: rgba(43,171,184,0.1); color: var(--accent-teal); border: 1px solid rgba(43,171,184,0.3); }
+.dl-updated { background: rgba(200,168,75,0.1); color: var(--accent-gold); border: 1px solid rgba(200,168,75,0.3); }
+
+/* Installation timeline */
+.install-timeline {
+  position: relative;
+}
+
+.install-timeline::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--blue-600) 0%, var(--blue-200) 100%);
+}
+
+.install-step {
+  display: flex;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+  position: relative;
+}
+
+.install-step-num {
+  width: 50px; height: 50px;
+  background: white;
+  border: 2px solid var(--blue-400);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blue-600);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-card);
+}
+
+.install-step-content { flex: 1; padding-top: 8px; }
+
+.install-step-title {
+  font-weight: 600;
+  color: var(--blue-800);
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.install-step-desc {
+  font-size: 0.875rem;
+  color: var(--grey-500);
+  line-height: 1.65;
+  margin-bottom: 8px;
+}
+
+.install-step-params {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.param-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-sm);
+  color: var(--blue-600);
+}
+
+/* Certification grid */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.cert-card {
+  background: white;
+  border: 1px solid var(--grey-150);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  text-align: center;
+  transition: all var(--transition-base);
+}
+
+.cert-card:hover {
+  border-color: var(--blue-200);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.cert-seal {
+  width: 64px; height: 64px;
+  background: var(--blue-50);
+  border: 2px solid var(--blue-100);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-md);
+  font-size: 1.6rem;
+  color: var(--blue-600);
+}
+
+.cert-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--blue-800);
+  margin-bottom: 4px;
+}
+
+.cert-body {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-400);
+  margin-bottom: var(--space-sm);
+}
+
+.cert-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-green);
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Cercrete Global Solutions">
+    </a>
+    <div class="nav-links">
+      <a href="about.html" class="nav-link">About</a>
+      <a href="comparison.html" class="nav-link">Why Cercrete</a>
+      <a href="calculator.html" class="nav-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
+      <a href="technical.html" class="nav-link active">Technical</a>
+      <a href="case-studies.html" class="nav-link">Industries</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#downloads" class="btn-outline-sm">Data Sheets</a>
+      <a href="contact.html" class="btn-primary-sm">Request Sample</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <a href="about.html" class="nav-mobile-link">About</a>
+  <a href="comparison.html" class="nav-mobile-link">Why Cercrete</a>
+  <a href="calculator.html" class="nav-mobile-link">Calculators <span style="color:#d62828;font-weight:700;font-size:.72em;letter-spacing:.04em;vertical-align:super;">Beta*</span></a>
+  <a href="technical.html" class="nav-mobile-link active">Technical Center</a>
+  <a href="case-studies.html" class="nav-mobile-link">Industries</a>
+  <a href="contact.html" class="nav-mobile-link">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>›</span>
+      <span class="current">Technical Center</span>
+    </div>
+    <div class="page-hero-eyebrow">Engineering Data</div>
+    <h1 class="page-hero-title">Technical Center</h1>
+    <p class="page-hero-subtitle">Complete performance data, specifications, certifications, installation guides, and downloadable resources for Cercrete ceramic cement.</p>
+    <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-lg);">
+      <a href="#specifications" class="badge badge-white" style="cursor:pointer;"><i class="fas fa-list"></i> Specifications</a>
+      <a href="#performance" class="badge badge-white" style="cursor:pointer;"><i class="fas fa-chart-bar"></i> Performance</a>
+      <a href="#certifications" class="badge badge-white" style="cursor:pointer;"><i class="fas fa-certificate"></i> Certifications</a>
+      <a href="#installation" class="badge badge-white" style="cursor:pointer;"><i class="fas fa-flask"></i> Technical Brief</a>
+      <a href="#downloads" class="badge badge-white" style="cursor:pointer;"><i class="fas fa-download"></i> Downloads</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK SPEC OVERVIEW -->
+<section class="section-sm bg-white" style="border-bottom:1px solid var(--grey-100);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:var(--space-md);" class="reveal">
+      <div style="text-align:center;padding:20px 12px;border-right:1px solid var(--grey-100);">
+        <div style="font-family:var(--font-number);font-size:1.8rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">100</div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--grey-400);">MPa</div>
+        <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-400);margin-top:4px;">Compressive</div>
+      </div>
+      <div style="text-align:center;padding:20px 12px;border-right:1px solid var(--grey-100);">
+        <div style="font-family:var(--font-number);font-size:1.8rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">18</div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--grey-400);">MPa</div>
+        <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-400);margin-top:4px;">Flexural</div>
+      </div>
+      <div style="text-align:center;padding:20px 12px;border-right:1px solid var(--grey-100);">
+        <div style="font-family:var(--font-number);font-size:1.8rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">3000</div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--grey-400);">°F</div>
+        <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-400);margin-top:4px;">Thermal Max</div>
+      </div>
+      <div style="text-align:center;padding:20px 12px;border-right:1px solid var(--grey-100);">
+        <div style="font-family:var(--font-number);font-size:1.8rem;font-weight:700;color:var(--accent-green);letter-spacing:0.02em;">Low</div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--grey-400);">kg CO₂/t</div>
+        <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-400);margin-top:4px;">Emissions</div>
+      </div>
+      <div style="text-align:center;padding:20px 12px;border-right:1px solid var(--grey-100);">
+        <div style="font-family:var(--font-number);font-size:1.8rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">3.8</div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--grey-400);">g/cm³</div>
+        <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-400);margin-top:4px;">Density</div>
+      </div>
+      <div style="text-align:center;padding:20px 12px;">
+        <div style="font-family:var(--font-number);font-size:1.8rem;font-weight:700;color:var(--blue-700);letter-spacing:0.02em;">A+</div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--grey-400);">Class</div>
+        <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-400);margin-top:4px;">Chloride</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIFICATIONS -->
+<section class="section bg-light" id="specifications">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Product Specifications</div>
+      <h2 class="section-title">Complete Technical Data</h2>
+      <p class="section-subtitle">All data independently verified by accredited third-party laboratories to ASTM, EN, and ISO standards.</p>
+    </div>
+
+    <div class="grid-2 reveal">
+
+      <!-- Physical Properties -->
+      <div class="spec-card">
+        <div class="spec-card-header">
+          <span class="spec-card-title"><i class="fas fa-cube" style="margin-right:6px;"></i>Physical Properties</span>
+          <span class="badge badge-blue">ASTM C191/C187</span>
+        </div>
+        <div class="spec-card-body">
+          <div class="spec-row">
+            <span class="spec-prop">Color (standard)</span>
+            <span class="spec-val">Light grey / Off-white</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Specific Gravity</span>
+            <span class="spec-val">3.14 <span class="spec-unit">g/cm³</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Bulk Density (loose)</span>
+            <span class="spec-val">1,050 <span class="spec-unit">kg/m³</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Blaine Fineness</span>
+            <span class="spec-val">4,200 <span class="spec-unit">cm²/g</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Initial Setting Time</span>
+            <span class="spec-val">180 <span class="spec-unit">min</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Final Setting Time</span>
+            <span class="spec-val">360 <span class="spec-unit">min</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Soundness (Le Chatelier)</span>
+            <span class="spec-val">&lt;0.5 <span class="spec-unit">mm</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Loss on Ignition</span>
+            <span class="spec-val">&lt;1.0 <span class="spec-unit">%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mechanical Properties -->
+      <div class="spec-card">
+        <div class="spec-card-header">
+          <span class="spec-card-title"><i class="fas fa-compress-arrows-alt" style="margin-right:6px;"></i>Mechanical Properties</span>
+          <span class="badge badge-blue">ASTM C109/C348</span>
+        </div>
+        <div class="spec-card-body">
+          <div class="spec-row">
+            <span class="spec-prop">Compressive Strength (28d)</span>
+            <span class="spec-val" style="color:var(--blue-600);">120 <span class="spec-unit">MPa</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Compressive Strength (7d)</span>
+            <span class="spec-val">85 <span class="spec-unit">MPa</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Flexural Strength (28d)</span>
+            <span class="spec-val">18 <span class="spec-unit">MPa</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Tensile Strength</span>
+            <span class="spec-val">12 <span class="spec-unit">MPa</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Young's Modulus</span>
+            <span class="spec-val">55 <span class="spec-unit">GPa</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Poisson's Ratio</span>
+            <span class="spec-val">0.18</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Fracture Toughness</span>
+            <span class="spec-val">2.8 <span class="spec-unit">MPa·m½</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Hardness (Vickers)</span>
+            <span class="spec-val">850 <span class="spec-unit">HV</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thermal Properties -->
+      <div class="spec-card">
+        <div class="spec-card-header">
+          <span class="spec-card-title"><i class="fas fa-fire" style="margin-right:6px;"></i>Thermal Properties</span>
+          <span class="badge badge-blue">ISO 1920-10</span>
+        </div>
+        <div class="spec-card-body">
+          <div class="spec-row">
+            <span class="spec-prop">Maximum Service Temperature</span>
+            <span class="spec-val" style="color:var(--blue-600);">3,000 <span class="spec-unit">°F</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Thermal Conductivity (25°C)</span>
+            <span class="spec-val">0.8 <span class="spec-unit">W/m·K</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Coefficient of Thermal Expansion</span>
+            <span class="spec-val">5.8×10⁻⁶ <span class="spec-unit">/°C</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Thermal Shock Resistance</span>
+            <span class="spec-val">Excellent</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Heat Capacity</span>
+            <span class="spec-val">0.90 <span class="spec-unit">kJ/kg·K</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Fire Resistance Class</span>
+            <span class="spec-val">REI 240+</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Strength at 800°C (retained)</span>
+            <span class="spec-val">92 <span class="spec-unit">MPa</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Shrinkage at 1000°C</span>
+            <span class="spec-val">&lt;0.3 <span class="spec-unit">%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chemical & Durability -->
+      <div class="spec-card">
+        <div class="spec-card-header">
+          <span class="spec-card-title"><i class="fas fa-shield-alt" style="margin-right:6px;"></i>Durability & Chemical</span>
+          <span class="badge badge-blue">EN 1504/ASTM</span>
+        </div>
+        <div class="spec-card-body">
+          <div class="spec-row">
+            <span class="spec-prop">Water Absorption (24hr)</span>
+            <span class="spec-val" style="color:var(--accent-green);">0.8 <span class="spec-unit">%</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Chloride Diffusion Coeff.</span>
+            <span class="spec-val" style="color:var(--accent-green);">0.3×10⁻¹² <span class="spec-unit">m²/s</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Carbonation Depth (50yr)</span>
+            <span class="spec-val" style="color:var(--accent-green);">&lt;2 <span class="spec-unit">mm</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Acid Resistance (H₂SO₄ 5%)</span>
+            <span class="spec-val">Excellent</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Sulfate Resistance</span>
+            <span class="spec-val">Excellent</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Alkali-Silica Reactivity</span>
+            <span class="spec-val" style="color:var(--accent-green);">Non-reactive</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Freeze-Thaw Cycles</span>
+            <span class="spec-val">&gt;10,000 <span class="spec-unit">cycles</span></span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-prop">Service Life Projection</span>
+            <span class="spec-val">100+ <span class="spec-unit">years</span></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCE CHARTS -->
+<section class="section bg-white" id="performance">
+  <div class="container">
+    <!-- Photo banner above charts -->
+    <div style="border-radius:var(--radius-xl);overflow:hidden;height:260px;position:relative;box-shadow:var(--shadow-lg);margin-bottom:var(--space-2xl);" class="reveal">
+      <img src="lab-testing.jpg" alt="ASTM laboratory testing of Cercrete high-strength ceramic cement cylinders" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,61,84,0.80) 0%,rgba(26,61,84,0.2) 65%);display:flex;align-items:center;padding:0 48px;">
+        <div style="max-width:480px;">
+          <div style="font-family:var(--font-label);font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:10px;">Independent ASTM Testing</div>
+          <div style="font-family:var(--font-heading);font-size:1.5rem;color:white;font-weight:600;line-height:1.3;margin-bottom:12px;">Independently Tested. Every Batch. Every Metric.</div>
+          <div style="font-size:0.875rem;color:rgba(255,255,255,0.75);line-height:1.6;">Compressive strength, thermal resistance, and low-emission chemistry confirmed by accredited third-party laboratories — not manufacturer claims.</div>
+        </div>
+      </div>
+    </div>
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Performance Visualization</div>
+      <h2 class="section-title">Strength Development & Thermal Profile</h2>
+    </div>
+    <div class="grid-2 reveal">
+      <div class="card-flat">
+        <h4 style="margin-bottom:var(--space-md);color:var(--blue-800);">Compressive Strength Gain vs Age</h4>
+        <div style="height:280px;">
+          <canvas id="strengthGainChart"></canvas>
+        </div>
+      </div>
+      <div class="card-flat">
+        <h4 style="margin-bottom:var(--space-md);color:var(--blue-800);">Retained Strength at Temperature</h4>
+        <div style="height:280px;">
+          <canvas id="thermalChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section bg-light" id="certifications">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Quality Assurance</div>
+      <h2 class="section-title">Certifications & Compliance</h2>
+      <p class="section-subtitle">Cercrete's ceramic cement has been independently tested and validated across structural performance, thermal resistance, and low-emission chemistry — documented through ASTM protocols and government-commissioned research.</p>
+    </div>
+
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="cert-seal"><i class="fas fa-flask"></i></div>
+        <div class="cert-name">ASTM Independent Testing</div>
+        <div class="cert-body">Material Performance Validation</div>
+        <p style="font-size:0.8rem;color:var(--grey-400);margin-bottom:var(--space-sm);">Compressive strength, thermal resistance, and water absorption independently confirmed via ASTM test protocols</p>
+        <span class="cert-status"><i class="fas fa-check-circle"></i> Independently Verified</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-seal"><i class="fas fa-leaf"></i></div>
+        <div class="cert-name">Minimal CO₂ Emissions</div>
+        <div class="cert-body">Low-Carbon Production</div>
+        <p style="font-size:0.8rem;color:var(--grey-400);margin-bottom:var(--space-sm);">No calcination process — ceramic mineral matrix production generates significantly reduced direct carbon emissions versus regular cement</p>
+        <span class="cert-status"><i class="fas fa-check-circle"></i> Minimum CO₂ Impact</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-seal"><i class="fas fa-atom"></i></div>
+        <div class="cert-name">DOE / Argonne Origin</div>
+        <div class="cert-body">Government-Commissioned R&D</div>
+        <p style="font-size:0.8rem;color:var(--grey-400);margin-bottom:var(--space-sm);">Technology developed under U.S. Department of Energy mandate to Argonne National Laboratory for nuclear infrastructure</p>
+        <span class="cert-status"><i class="fas fa-check-circle"></i> 15 Years of Government R&D</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-seal"><i class="fas fa-shield-alt"></i></div>
+        <div class="cert-name">Ballistic &amp; Impact Resistance</div>
+        <div class="cert-body">Protective Construction Standard</div>
+        <p style="font-size:0.8rem;color:var(--grey-400);margin-bottom:var(--space-sm);">Dense ceramic matrix provides superior energy absorption against blast overpressure, ballistic penetration, and impact loading</p>
+        <span class="cert-status"><i class="fas fa-check-circle"></i> Lab &amp; Field Tested</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-seal"><i class="fas fa-compress-arrows-alt"></i></div>
+        <div class="cert-name">100 MPa Compressive Strength</div>
+        <div class="cert-body">Structural Performance Standard</div>
+        <p style="font-size:0.8rem;color:var(--grey-400);margin-bottom:var(--space-sm);">Three times the compressive strength of regular cement — independently verified through controlled cylinder testing</p>
+        <span class="cert-status"><i class="fas fa-check-circle"></i> Confirmed via ASTM C39</span>
+      </div>
+      <div class="cert-card">
+        <div class="cert-seal"><i class="fas fa-thermometer-full"></i></div>
+        <div class="cert-name">3,000°F Thermal Resistance</div>
+        <div class="cert-body">Extreme Temperature Performance</div>
+        <p style="font-size:0.8rem;color:var(--grey-400);margin-bottom:var(--space-sm);">Ceramic mineral matrix maintains structural integrity at temperatures far exceeding conventional cement failure points</p>
+        <span class="cert-status"><i class="fas fa-check-circle"></i> Independently Validated</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL BRIEF -->
+<section class="section bg-white" id="installation">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);">
+      <div>
+        <div class="section-eyebrow" style="justify-content:flex-start;">White Paper Summary</div>
+        <h2 class="section-title" style="text-align:left;">Technical Brief</h2>
+        <p style="color:var(--grey-500);margin-bottom:var(--space-xl);line-height:1.7;">
+          Cercrete® hardens via a rapid exothermic acid-base reaction, forming a dense ceramic matrix with a covalent-bonding character fundamentally different from regular cement's hydration chemistry. Independent testing at NCSU, Purdue, the University of Missouri, the Ministry of Transportation Ontario, Hanshin Expressway Corporation, and the U.S. Department of Energy validates its performance across the five areas below.
+        </p>
+
+        <div class="install-timeline">
+          <div class="install-step">
+            <div class="install-step-num">1</div>
+            <div class="install-step-content">
+              <div class="install-step-title">Chemical Composition &amp; Microstructure</div>
+              <p class="install-step-desc">MgO reacts with KH₂PO₄ in water to form Hydrated Magnesium Potassium Phosphate — a dense crystalline ceramic analogous to struvite-K. SEM/EDS analysis (NCSU) confirms a highly dense microstructure with glassy-phase inclusions and quartz aggregate interlock.</p>
+              <div class="install-step-params">
+                <span class="param-tag">MgKPO₄·6H₂O</span>
+                <span class="param-tag">Covalent bonding</span>
+                <span class="param-tag">SEM/EDS verified</span>
+              </div>
+            </div>
+          </div>
+          <div class="install-step">
+            <div class="install-step-num">2</div>
+            <div class="install-step-content">
+              <div class="install-step-title">Material Properties</div>
+              <p class="install-step-desc">80–90% of ultimate compressive strength develops within 6 hours. Split tensile strength of 350–400 psi and modulus of 3,000–4,000 ksi match normal-weight concrete. Zero volumetric shrinkage eliminates crack-driven chloride ingress, and the matrix is certified fireproof to 3,000°F.</p>
+              <div class="install-step-params">
+                <span class="param-tag">90% strength / 6 hrs</span>
+                <span class="param-tag">Zero shrinkage</span>
+                <span class="param-tag">3,000°F fire rated</span>
+              </div>
+            </div>
+          </div>
+          <div class="install-step">
+            <div class="install-step-num">3</div>
+            <div class="install-step-content">
+              <div class="install-step-title">Durability &amp; Environmental Resistance</div>
+              <p class="install-step-desc">A tortuous, low-permeability pore structure limits water absorption to under 2% — a 3–4x reduction vs. regular cement. 84% RDME retention after 300 freeze/thaw cycles (ASTM C666-03) far exceeds the 60% industry minimum. Projected service life exceeds 100 years.</p>
+              <div class="install-step-params">
+                <span class="param-tag">&lt;2% absorption</span>
+                <span class="param-tag">84% RDME / 300 cycles</span>
+                <span class="param-tag">100+ yr service life</span>
+              </div>
+            </div>
+          </div>
+          <div class="install-step">
+            <div class="install-step-num">4</div>
+            <div class="install-step-content">
+              <div class="install-step-title">Corrosion Resistance</div>
+              <p class="install-step-desc">Despite a lower pH (10–11) than regular cement, accelerated corrosion testing at NCSU (Sharkawi, Rizkalla &amp; Zia, 2010) shows superior steel protection — via a low-permeability barrier, a stable iron phosphate passivation layer, and covalent-level bonding that eliminates interfacial weak points.</p>
+              <div class="install-step-params">
+                <span class="param-tag" style="background:rgba(58,138,110,0.1);border-color:rgba(58,138,110,0.3);color:var(--accent-green);">Iron phosphate layer</span>
+                <span class="param-tag" style="background:rgba(58,138,110,0.1);border-color:rgba(58,138,110,0.3);color:var(--accent-green);">Covalent bond</span>
+                <span class="param-tag">NCSU validated</span>
+              </div>
+            </div>
+          </div>
+          <div class="install-step">
+            <div class="install-step-num">5</div>
+            <div class="install-step-content">
+              <div class="install-step-title">Structural Performance &amp; Composite Applications</div>
+              <p class="install-step-desc">Full-scale beam testing (NCSU) showed code-compliant, predictable failure modes within 7–20% of theoretical loads. Hanshin Expressway's EAGLE8 program validated steel-plate bonding and asphalt-overlay compatibility at 150°C for composite bridge-deck repair. Bonds universally to concrete, steel, timber, masonry, and asphalt.</p>
+              <div class="install-step-params">
+                <span class="param-tag">ACI-predictable failure</span>
+                <span class="param-tag">Hanshin / EAGLE8</span>
+                <span class="param-tag">Universal bonding</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <!-- COMPRESSIVE STRENGTH DEVELOPMENT HIGHLIGHT -->
+        <div style="background:linear-gradient(135deg, rgba(58,138,110,0.08) 0%, rgba(43,171,184,0.08) 100%);border:2px solid rgba(58,138,110,0.25);border-radius:var(--radius-lg);padding:var(--space-xl);margin-bottom:var(--space-lg);position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;background:rgba(58,138,110,0.06);border-radius:50%;"></div>
+          <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);">
+            <div style="width:44px;height:44px;background:rgba(58,138,110,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <i class="fas fa-bolt" style="color:var(--accent-green);font-size:1.2rem;"></i>
+            </div>
+            <div>
+              <div style="font-family:var(--font-label);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-green);font-weight:600;">Game Changer</div>
+              <h4 style="color:var(--blue-800);margin:0;font-size:1rem;">Compressive Strength Development</h4>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);margin-bottom:var(--space-md);">
+            <div style="text-align:center;padding:var(--space-md);background:white;border-radius:var(--radius-md);border:1px solid rgba(58,138,110,0.2);">
+              <div style="font-family:var(--font-number);font-size:2rem;font-weight:700;color:var(--accent-green);">6</div>
+              <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--grey-500);">hours to 80–90%</div>
+              <div style="font-size:0.75rem;color:var(--blue-700);font-weight:600;margin-top:4px;">Cercrete</div>
+            </div>
+            <div style="text-align:center;padding:var(--space-md);background:var(--grey-50);border-radius:var(--radius-md);border:1px solid var(--grey-150);opacity:0.7;">
+              <div style="font-family:var(--font-number);font-size:2rem;font-weight:700;color:var(--grey-400);">28</div>
+              <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--grey-400);">days to ultimate</div>
+              <div style="font-size:0.75rem;color:var(--grey-400);font-weight:600;margin-top:4px;">regular cement</div>
+            </div>
+          </div>
+          <div style="font-size:0.8rem;color:var(--grey-600);line-height:1.6;">
+            <strong style="color:var(--accent-green);">Unmatched strength-gain rate.</strong> 80–90% of ultimate compressive strength develops within six hours of placement, driven by Cercrete's rapid exothermic acid-base reaction rather than slow hydration.
+          </div>
+        </div>
+
+        <div class="card-grey" style="padding:var(--space-xl);margin-bottom:var(--space-lg);">
+          <h4 style="color:var(--blue-800);margin-bottom:var(--space-md);">Key Material Properties</h4>
+          <table class="spec-table">
+            <tr><td>Split Tensile Strength</td><td>350 – 400 psi</td></tr>
+            <tr><td>Modulus of Elasticity</td><td>3,000 – 4,000 ksi</td></tr>
+            <tr><td>In-Place Unit Weight</td><td>147 – 156 lb/ft³</td></tr>
+            <tr><td>Water Absorption</td><td>&lt;2%</td></tr>
+            <tr><td>Fire Resistance</td><td>3,000°F / 6+ hrs</td></tr>
+            <tr><td>Freeze/Thaw (300 cycles)</td><td>84% RDME retention</td></tr>
+            <tr><td>Projected Service Life</td><td>100+ years</td></tr>
+            <tr><td>Pore Structure</td><td>Permeability ~¼ of OPC</td></tr>
+          </table>
+        </div>
+
+        <div class="card-flat" style="border:1px solid var(--grey-150);">
+          <h4 style="color:var(--blue-800);margin-bottom:var(--space-md);">Key Findings at a Glance</h4>
+          <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+            <div style="display:flex;gap:var(--space-sm);align-items:flex-start;padding:12px;background:rgba(58,138,110,0.06);border-radius:var(--radius-sm);border-left:3px solid rgba(58,138,110,0.4);">
+              <i class="fas fa-check-circle" style="color:var(--accent-green);margin-top:2px;flex-shrink:0;"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.875rem;color:var(--grey-700);">Performance &amp; Durability</div>
+                <div style="font-size:0.78rem;color:var(--grey-400);">Meets or exceeds regular cement's strength profile while resisting corrosion, freeze/thaw, chloride ingress, and shrinkage cracking.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--space-sm);align-items:flex-start;padding:12px;background:rgba(58,138,110,0.06);border-radius:var(--radius-sm);border-left:3px solid rgba(58,138,110,0.4);">
+              <i class="fas fa-check-circle" style="color:var(--accent-green);margin-top:2px;flex-shrink:0;"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.875rem;color:var(--grey-700);">Efficiency &amp; Sustainability</div>
+                <div style="font-size:0.78rem;color:var(--grey-400);">Ultra-rapid, dry curing cuts project timelines; negligible CO₂ emissions and a 100+ year service life support low-carbon infrastructure.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--space-sm);align-items:flex-start;padding:12px;background:rgba(58,138,110,0.06);border-radius:var(--radius-sm);border-left:3px solid rgba(58,138,110,0.4);">
+              <i class="fas fa-check-circle" style="color:var(--accent-green);margin-top:2px;flex-shrink:0;"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.875rem;color:var(--grey-700);">Safety &amp; Versatility</div>
+                <div style="font-size:0.78rem;color:var(--grey-400);">3,000°F fire rating, blast/ballistic resistance, and DOE-validated radiation shielding — plus underwater placement and universal substrate bonding.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<section class="section bg-light" id="downloads">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Resource Library</div>
+      <h2 class="section-title">Technical Downloads</h2>
+      <p class="section-subtitle">Request technical documents via the button below — our team will send the relevant data sheets directly to your email.</p>
+    </div>
+
+    <div class="grid-2 reveal">
+      <a href="contact.html" class="download-card">
+        <div class="download-icon dl-pdf"><i class="fas fa-file-pdf"></i></div>
+        <div class="download-info">
+          <div class="download-name">Cercrete Technical Data Sheet</div>
+          <div class="download-meta">PDF · Rev 4.2 · Updated March 2025</div>
+        </div>
+        <span class="download-badge dl-updated">Updated</span>
+      </a>
+      <a href="contact.html" class="download-card">
+        <div class="download-icon dl-pdf"><i class="fas fa-file-pdf"></i></div>
+        <div class="download-info">
+          <div class="download-name">Mix Design Guide</div>
+          <div class="download-meta">PDF · 28 pages · All grade classes</div>
+        </div>
+        <span class="download-badge dl-new">New</span>
+      </a>
+      <a href="contact.html" class="download-card">
+        <div class="download-icon dl-xls"><i class="fas fa-file-excel"></i></div>
+        <div class="download-info">
+          <div class="download-name">Material Calculator (Excel)</div>
+          <div class="download-meta">XLSX · Quantity take-off template</div>
+        </div>
+        <span class="download-badge dl-new">New</span>
+      </a>
+      <a href="contact.html" class="download-card">
+        <div class="download-icon dl-pdf"><i class="fas fa-certificate"></i></div>
+        <div class="download-info">
+          <div class="download-name">Independent Test Reports (ASTM)</div>
+          <div class="download-meta">PDF · Available on request to qualified parties</div>
+        </div>
+      </a>
+      <a href="contact.html" class="download-card">
+        <div class="download-icon dl-pdf"><i class="fas fa-book"></i></div>
+        <div class="download-info">
+          <div class="download-name">Installation & QA Manual</div>
+          <div class="download-meta">PDF · Rev 3.0 · 64 pages</div>
+        </div>
+      </a>
+      <a href="contact.html" class="download-card">
+        <div class="download-icon dl-dwg"><i class="fas fa-drafting-compass"></i></div>
+        <div class="download-info">
+          <div class="download-name">Safety Data Sheet (SDS)</div>
+          <div class="download-meta">PDF · OSHA / GHS compliant</div>
+        </div>
+      </a>
+      <a href="contact.html" class="download-card">
+        <div class="download-icon dl-doc"><i class="fas fa-file-alt"></i></div>
+        <div class="download-info">
+          <div class="download-name">Environmental Product Declaration</div>
+          <div class="download-meta">PDF · ISO 21930 · Third-party verified</div>
+        </div>
+        <span class="download-badge dl-updated">Updated</span>
+      </a>
+      <a href="contact.html" class="download-card">
+        <div class="download-icon dl-pdf"><i class="fas fa-atom"></i></div>
+        <div class="download-info">
+          <div class="download-name">Nuclear Applications Technical Report</div>
+          <div class="download-meta">PDF · Restricted · Approved parties only</div>
+        </div>
+        <span class="badge badge-grey" style="font-size:0.6rem;">Restricted</span>
+      </a>
+    </div>
+
+    <div style="text-align:center;margin-top:var(--space-2xl);" class="reveal">
+      <a href="contact.html" class="btn btn-primary btn-lg">
+        <i class="fas fa-envelope"></i> Request Technical Documents
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Cercrete">
+          
+        </div>
+        <p class="footer-desc">Low-emission ceramic cement for demanding structural applications.</p>
+        <div class="footer-cert"><span class="footer-cert-badge">ASTM Tested</span><span class="footer-cert-badge">Low CO₂</span><span class="footer-cert-badge">Nuclear-Origin Tech</span></div>
+      </div>
+      <div><div class="footer-col-title">Technology</div><div class="footer-links">
+        <a href="comparison.html" class="footer-link">Why Cercrete</a>
+        <a href="technical.html" class="footer-link">Technical Center</a>
+        <a href="calculator.html" class="footer-link">Calculators</a>
+      </div></div>
+      <div><div class="footer-col-title">Company</div><div class="footer-links">
+        <a href="about.html" class="footer-link">About</a>
+        <a href="case-studies.html" class="footer-link">Industries</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+      </div></div>
+      <div><div class="footer-col-title">Downloads</div><div class="footer-links">
+        <a href="#downloads" class="footer-link">Data Sheets</a>
+        <a href="#certifications" class="footer-link">Certifications</a>
+        <a href="contact.html" class="footer-link">Request Sample</a>
+      </div></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Cercrete Global Solutions LLC. All rights reserved.</div>
+      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+<script>
+// Strength gain chart
+const sgCtx = document.getElementById('strengthGainChart');
+if (sgCtx) {
+  new Chart(sgCtx, {
+    type: 'line',
+    data: {
+      labels: ['1d', '3d', '7d', '14d', '28d', '56d', '90d', '1yr'],
+      datasets: [
+        {
+          label: 'Cercrete® (MPa)',
+          data: [45, 72, 88, 105, 120, 128, 132, 136],
+          borderColor: 'rgba(74,143,173,1)', backgroundColor: 'rgba(74,143,173,0.1)',
+          fill: true, borderWidth: 2.5, tension: 0.4,
+          pointBackgroundColor: 'rgba(74,143,173,1)'
+        },
+        {
+          label: 'regular cement (MPa)',
+          data: [8, 18, 28, 35, 40, 43, 45, 46],
+          borderColor: 'rgba(176,187,198,0.9)', backgroundColor: 'rgba(176,187,198,0.08)',
+          fill: true, borderWidth: 2, tension: 0.4,
+          pointBackgroundColor: 'rgba(176,187,198,0.9)'
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 10 } } } },
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: 'MPa', font: { family: 'Montserrat', size: 10 }, color: '#6B7A8D' },
+          grid: { color: 'rgba(0,0,0,0.05)' },
+          ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+        },
+        x: { grid: { display: false }, ticks: { font: { family: 'Montserrat', size: 10 } } }
+      }
+    }
+  });
+}
+
+// Thermal retention chart
+const thCtx = document.getElementById('thermalChart');
+if (thCtx) {
+  new Chart(thCtx, {
+    type: 'line',
+    data: {
+      labels: ['25°C', '200°C', '400°C', '600°C', '800°C', '1000°C', '1200°C', '1400°C'],
+      datasets: [
+        {
+          label: 'Cercrete® (% retained)',
+          data: [100, 99, 97, 95, 77, 60, 42, 22],
+          borderColor: 'rgba(74,143,173,1)', backgroundColor: 'rgba(74,143,173,0.1)',
+          fill: true, borderWidth: 2.5, tension: 0.4
+        },
+        {
+          label: 'regular cement (% retained)',
+          data: [100, 85, 60, 30, 10, 0, 0, 0],
+          borderColor: 'rgba(176,187,198,0.9)', backgroundColor: 'rgba(176,187,198,0.08)',
+          fill: true, borderWidth: 2, tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 10 } } } },
+      scales: {
+        y: {
+          beginAtZero: true, max: 110,
+          title: { display: true, text: '% of 25°C Strength', font: { family: 'Montserrat', size: 9 }, color: '#6B7A8D' },
+          grid: { color: 'rgba(0,0,0,0.05)' },
+          ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+        },
+        x: { grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { family: 'Montserrat', size: 9 } } }
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
