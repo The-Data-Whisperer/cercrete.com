@@ -431,3 +431,8 @@ button.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); 
 .mk li{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.03em;border:1px solid var(--line-2);border-radius:99px;padding:4px 10px;color:var(--ink)}
 @media(max-width:1000px){.mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.mk-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* film: show the whole frame (titles + logo), never crop */
+.film{background:#0b0e11}
+.film video{display:block;width:100%;height:auto;max-height:calc(100vh - 90px);object-fit:contain;margin:0 auto;background:#0b0e11}
+.film-cap{position:static;display:block;padding:14px var(--gut) 18px;text-shadow:none;color:#C9CED2}
