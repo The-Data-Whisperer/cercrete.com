@@ -15,11 +15,11 @@
 <meta property="og:title" content="Contact — Cercrete Global Solutions">
 <meta property="og:description" content="Whether you have a specific project, need technical data, or want to explore partnership opportunities — our team responds within 48 hours.">
 <meta property="og:url" content="https://cercrete.com/contact.html">
-<meta property="og:image" content="https://cercrete.com/h01.jpg">
+<meta property="og:image" content="https://cercrete.com/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact — Cercrete Global Solutions">
 <meta name="twitter:description" content="Whether you have a specific project, need technical data, or want to explore partnership opportunities — our team responds within 48 hours.">
-<meta name="twitter:image" content="https://cercrete.com/h01.jpg">
+<meta name="twitter:image" content="https://cercrete.com/og-share.jpg">
 
 <link rel="preload" href="newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -62,13 +62,15 @@
           <div class="field"><label for="volume">Estimated concrete volume (m³)</label><select id="volume"><option value="">Select range...</option><option>&lt;100 m³</option><option>100–500 m³</option><option>500–2,000 m³</option><option>2,000–10,000 m³</option><option>&gt;10,000 m³</option><option>Not yet determined</option></select></div>
           <div class="field full"><label for="message">Message *</label><textarea id="message" required></textarea></div>
           <div class="field full"><label for="hear">How did you hear about us?</label><select id="hear"><option value="">Select...</option><option>Engineering colleague</option><option>Industry conference</option><option>Technical journal</option><option>Web search</option><option>LinkedIn</option><option>Trade publication</option><option>Other</option></select></div>
-          <div class="field full" style="flex-direction:row;gap:12px;align-items:flex-start"><input type="checkbox" id="consent" required style="width:20px;height:20px;margin-top:3px;flex:none"><label for="consent" style="flex:1;min-width:0;text-transform:none;letter-spacing:0;font-family:var(--f-body);font-size:.9rem;color:var(--text)">I agree that Cercrete may use my information to respond to this enquiry and send relevant technical content. I can unsubscribe at any time. View our <a class="tlink" href="#">Privacy Policy</a>.</label></div>
+          <div class="field full" style="flex-direction:row;gap:12px;align-items:flex-start"><input type="checkbox" id="wantWP" checked style="width:20px;height:20px;margin-top:3px;flex:none"><label for="wantWP" style="flex:1;min-width:0;text-transform:none;letter-spacing:0;font-family:var(--f-body);font-size:.9rem;color:var(--text)">Also give me the Cercrete technical white paper (PDF) after I send this form.</label></div>
+          <div class="field full" style="flex-direction:row;gap:12px;align-items:flex-start"><input type="checkbox" id="consent" required style="width:20px;height:20px;margin-top:3px;flex:none"><label for="consent" style="flex:1;min-width:0;text-transform:none;letter-spacing:0;font-family:var(--f-body);font-size:.9rem;color:var(--text)">I agree that Cercrete may use my information to respond to this enquiry and send relevant technical content. I can unsubscribe at any time. View our <a class="tlink" href="privacy.html">Privacy Policy</a>.</label></div>
           <div class="field full"><p id="formErr" role="alert" style="color:var(--beta);font-size:.92rem;display:none"></p><div><button class="btn btn--clay" type="submit" id="sendBtn">Send message <span class="arr">→</span></button></div></div>
         </form>
       </div>
       <div id="formSuccess" style="display:none" tabindex="-1">
         <p class="eyebrow">Received</p><h2 style="font-size:clamp(1.8rem,3vw,2.4rem)">Message received</h2>
         <p class="lede" style="margin:18px 0 28px">Thank you for reaching out. Our engineering team will respond within 48 business hours. For urgent technical matters, please call +1 (404) 861-8023.</p>
+        <div id="wpBox" style="display:none;margin:0 0 28px;padding:22px 24px;border:1px solid var(--line,#d8d2c4);background:var(--paper-2)"><p class="eyebrow" style="margin-bottom:8px">Technical white paper</p><p style="margin-bottom:16px">Cercrete: A Comprehensive Technical Review (PDF, 26 pages).</p><a class="btn btn--primary" href="Cercrete-White-Paper-2026.pdf" download>Download the white paper <span class="arr">→</span></a></div>
         <a class="btn btn--ghost" href="index.html">Return to homepage</a>
       </div>
     </div>
@@ -103,7 +105,7 @@
     <div><h5>Work with us</h5><ul><li><a href="case-studies.html">Applications</a></li><li><a href="calculator.html">Calculator (Beta)</a></li><li><a href="contact.html">Request a sample</a></li><li><a href="contact.html#faq">FAQ</a></li></ul></div>
     <div><h5>Company</h5><ul><li><a href="about.html#mission">Mission</a></li><li><a href="about.html#team">Leadership</a></li><li><a href="about.html#reach">Offices</a></li><li><a href="contact.html">Contact</a></li></ul></div>
   </div>
-  <div class="ftr-bot"><span>© 2026 Cercrete Global Solutions LLC. All rights reserved.</span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></nav></div>
+  <div class="ftr-bot"><span>© 2026 Cercrete Global Solutions LLC. All rights reserved.</span><nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a></nav></div>
 </div></footer>
 <script src="site.js"></script>
 <script>
@@ -124,8 +126,9 @@
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('email').value)){ err.textContent='Please enter a valid email address.'; err.style.display='block'; document.getElementById('email').focus(); return; }
     if(!document.getElementById('consent').checked){ err.textContent='Please tick the consent box so we can respond.'; err.style.display='block'; return; }
     var v=function(id){return document.getElementById(id).value.trim();};
-    var data={type:labels[hid.value],name:v('firstName')+' '+v('lastName'),email:v('email'),phone:v('phone'),company:v('company'),role:v('role'),projectType:v('projectType'),volume:v('volume'),hear:v('hear'),message:v('message')};
-    function done(){ document.getElementById('formWrap').style.display='none'; var s=document.getElementById('formSuccess'); s.style.display='block'; s.focus(); window.scrollTo({top:s.getBoundingClientRect().top+scrollY-120,behavior:'smooth'}); }
+    var data={type:labels[hid.value],name:v('firstName')+' '+v('lastName'),email:v('email'),phone:v('phone'),company:v('company'),role:v('role'),projectType:v('projectType'),volume:v('volume'),hear:v('hear'),message:v('message'),whitepaper:document.getElementById('wantWP').checked?'Yes':'No'};
+    try{var vs=JSON.parse(sessionStorage.getItem('cgs_visit')||'{}'); data.landing_page=vs.landing||''; data.referrer=vs.ref||''; ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(p){ if(vs[p]) data[p]=vs[p]; }); data.pages_viewed=(vs.pages||[]).join(', '); data.submitted_from=location.pathname; data.language=navigator.language||''; data.timezone=(Intl.DateTimeFormat().resolvedOptions().timeZone)||''; data.screen=screen.width+'x'+screen.height; data.visit_started=vs.t||'';}catch(e){}
+    function done(){ document.getElementById('formWrap').style.display='none'; var s=document.getElementById('formSuccess'); s.style.display='block'; if(document.getElementById('wantWP').checked){ var w=document.getElementById('wpBox'); if(w) w.style.display='block'; try{sessionStorage.setItem('cgs_wp','1');}catch(e){} } s.focus(); window.scrollTo({top:s.getBoundingClientRect().top+scrollY-120,behavior:'smooth'}); }
     function viaEmail(){
       var body=Object.keys(data).filter(function(k){return k!=='type'&&data[k];}).map(function(k){return k+': '+data[k];}).join('\n');
       location.href='mailto:'+TO+'?subject='+encodeURIComponent('[Website] '+data.type+' — '+data.company)+'&body='+encodeURIComponent(body);
@@ -143,5 +146,6 @@
   });
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dc91fc2b6acd4b3eb88ac23a5dd9f44a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

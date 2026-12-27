@@ -50,3 +50,25 @@
     Object.keys(map).forEach(function(id){ so.observe(document.getElementById(id)); });
   }
 })();
+
+/* Visit context (session only): where the visitor came from, for the contact form. No cookies. */
+(function(){
+  try{
+    var k='cgs_visit', v=JSON.parse(sessionStorage.getItem(k)||'null'), q=new URLSearchParams(location.search);
+    if(!v){ v={landing:location.pathname, ref:document.referrer||'direct', t:new Date().toISOString(), pages:[]};
+      ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(p){ if(q.get(p)) v[p]=q.get(p); }); }
+    if(v.pages.length<30) v.pages.push(location.pathname.replace(/^\//,'')||'index.html');
+    sessionStorage.setItem(k,JSON.stringify(v));
+  }catch(e){}
+})();
+
+/* Label AI-generated / rendered visuals as illustrative */
+(function(){
+  var L=['nuclear-containment','offshore-wind','industrial-facility','nuclear-pour','hero-nuclear-pour','lab-testing'];
+  document.querySelectorAll('img').forEach(function(im){
+    var s=(im.getAttribute('src')||''); if(!L.some(function(n){return s.indexOf(n+'.')>-1;})) return;
+    var p=im.closest('figure,.ph,.mk-img')||im.parentElement; if(!p||p.querySelector('.ill')) return;
+    if(getComputedStyle(p).position==='static') p.style.position='relative';
+    var b=document.createElement('span'); b.className='ill'; b.textContent='Illustrative'; p.appendChild(b);
+  });
+})();
